@@ -1,11 +1,16 @@
+import { baseAgent } from "./agents/base";
 import "./configs";
-import { agent } from "./llm/base-llm";
 
-agent.invoke({
-  messages: [
-    {
-      role: "human",
-      content: "What's the weather in San Francisco?",
-    },
-  ],
-}).then(console.log);
+const invoke = async () => {
+  const res = await baseAgent.invoke({
+    messages: [
+      {
+        role: "human",
+        content: "我不开心",
+      },
+    ],
+  });
+  console.log(res.structuredResponse);
+};
+
+invoke();
