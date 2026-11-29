@@ -2,7 +2,7 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "paths": {
-      "@/*": ["./src/*"]
+      "@yumio/ui/*": ["./src/*"]
     },
     "moduleResolution": "bundler",
     "resolvePackageJsonImports": true,
