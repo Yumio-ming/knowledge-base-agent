@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, MiddlewareConfig } from "next/server";
 import { headers } from "next/headers";
 import { auth } from "@/utils/auth";
 
@@ -14,6 +14,6 @@ export async function proxy(request: NextRequest) {
   return NextResponse.next();
 }
 
-export const config = {
+export const config: MiddlewareConfig = {
   matcher: ["/dashboard"], // Specify the routes the middleware applies to
 };

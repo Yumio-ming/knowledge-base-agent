@@ -1,0 +1,17 @@
+version: 0.0.1
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 111aab16938b0e40350b6dd3103d093e786dfd4e4debe9d52dda1a035f93e723
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
