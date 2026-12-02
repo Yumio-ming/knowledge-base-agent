@@ -11,7 +11,7 @@ allowBuilds:
   unrs-resolver: false
   msgpackr-extract: true
   workerd: true
-
+  protobufjs: true
 catalog:
   react: ^19.3.0
   react-dom: ^19.3.0

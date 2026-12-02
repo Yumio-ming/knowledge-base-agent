@@ -33,15 +33,15 @@ export default async function SignInPage() {
             Login
           </Button>
         </FieldSet>
-        <div className="flex flex-col gap-4 mt-4 text-center">
+        <div className="flex flex-col gap-2 mt-4 text-center">
           <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
             <Separator className="max-w-3/7!" />
             Or
             <Separator className="max-w-3/7!" />
           </div>
 
-          <Button variant="outline" className="w-full cursor-pointer py-2!">
-            <Icon icon="devicon:google" width="36" height="36" />
+          <Button variant="outline" className="w-full flex gap-4 cursor-pointer py-2!">
+            <Icon icon="devicon:google" />
             Continue with Google
           </Button>
         </div>
