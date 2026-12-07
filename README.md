@@ -9,6 +9,10 @@
 - 用固定评测集衡量检索与回答质量，并记录延迟、错误和成本等工程指标。
 - 做出可部署、可演示、文档完整的项目，能在面试中讲清架构、取舍、失败案例和改进结果。
 
+## 界面设计稿
+
+本地 HTML 交互原型位于 [`docs/design/knowledge-base-prototype.html`](./docs/design/knowledge-base-prototype.html)，包含登录注册、AI 工作台、资料库首页、笔记详情、收集编辑（含多格式文件上传入口）与设置页面。查看方式见 [`docs/design/README.md`](./docs/design/README.md)。
+
 ## 个人维护边界
 
 产品提供通用的导入、编辑、搜索、标签和问答能力。知识库收录什么、如何分类、哪些内容值得保留，以及是否允许 AI 修改资料，都由用户自行决定。AI 只根据用户授权的资料提供建议；任何写入或删除能力都应有明确确认、来源记录和撤销路径。
@@ -18,13 +22,14 @@
 | 目录 | 在项目中的职责 | 主要学习内容 |
 | --- | --- | --- |
 | `apps/web/` | Next.js 用户界面 | React/Next.js、交互状态、可访问性、流式问答体验 |
-| `servers/api-gateway/` | NestJS API 与业务边界 | REST、身份验证、授权、校验、错误处理、日志 |
-| `packages/database/` | PostgreSQL 与 Drizzle schema | 数据建模、迁移、索引、事务、数据隔离 |
+| `servers/api-gateway/` | NestJS API 与业务边界 | REST、身份验证、授权、校验、错误处理、日志、上传授权与元数据接口 |
+| `servers/ingestion-service/` | 私有文件存储后的异步解析与索引 | 任务状态机、Markdown/PDF 解析、OCR adapter、重试、来源定位和清理 |
+| `packages/database/` | PostgreSQL 与 Drizzle schema | 数据建模、迁移、索引、事务、数据隔离、文件元数据与导入状态 |
 | `packages/ui/` | 可复用界面组件 | 组件 API、设计一致性、可访问性 |
 | `practices/base/` | TypeScript/JavaScript 小练习 | 类型、异步、模块与错误处理；练习应短小，不发展成另一套产品 |
 | `practices/backend/` | 后端概念验证 | REST、校验、事务、分页、幂等、缓存、队列、限流、文件处理 |
 | `practices/frontend/` | 前端概念验证 | 表单、服务端状态、加载/错误/空态、可访问性、流式 UI |
-| `practices/rag/` | RAG 实验场 | 解析、切分、关键词/向量/混合检索、重排、引用、离线评测 |
+| `practices/rag/` | RAG 实验场 | 多格式解析、切分、关键词/向量/混合检索、重排、引用、离线评测 |
 | `practices/agent/` | Agent 实验场 | 结构化输出、工具调用、工作流、状态、权限、轨迹与安全 |
 | `practices/evals/`（建议新增） | AI 评测与回归 | 数据集版本、检索指标、答案/引用评审、回归门槛与实验报告 |
 | `practices/llmops/`（建议新增） | 模型运行工程实验 | 模型适配层、超时/重试、成本预算、缓存、可观测性与故障注入 |
@@ -44,7 +49,7 @@
 3. **第 23–27 分钟：**执行当天指定的验证命令；当天没有代码时检查文档或样例。
 4. **第 27–30 分钟：**在 `docs/learning-log.md` 追加三行：`完成/未完成`、`验证结果`、`下次第一步`。
 
-当天任务未完成就停在 30 分钟，把具体下一步写进日志；下个工作日先完成这个步骤，再继续日历。不要用周末补课，不要因为计划日期落后而跳过验证。所有示例资料必须是虚构内容，不要把私人笔记或密钥放进仓库。
+当天任务未完成就停在 30 分钟，把具体下一步写进日志；下个工作日先完成这个步骤，再继续日历。不要用周末补课，不要因为计划日期落后而跳过验证。所有示例资料必须是虚构内容，不要把私人笔记或密钥放进仓库。涉及真实文件时，文件内容默认归用户本人；调用外部 OCR/视觉模型前要说明数据处理方式并取得明确授权。
 
 ### 开始前准备（只做一次，不占每天 30 分钟）
 
@@ -227,6 +232,30 @@ pnpm --filter api-gateway start:dev
 | 周四 / 79 | 画最终架构图；整理一项失败→实验→评测→决策的完整案例及真实数据。 | 架构图、评测报告、已知限制能互相对应。 |
 | 周五 / 80 | 录制或排练 3 分钟演示；写 3 条简历 bullet，并口述 RAG、权限、Agent 取舍各 1 分钟。 | `docs/demo-script.md` 与 `docs/retrospectives/phase-1.md` 完成，所有数字可追溯。 |
 
+## 文件上传与解析专项（追加 3 周，每天 30 分钟）
+
+完成 16 周主线后，按第 81–95 个工作日实现文件导入。初版类型白名单：PNG/JPEG/WebP 图片、PDF、Markdown（`.md`）和纯文本（`.txt`）；暂不接收 SVG、压缩包、可执行文件或 Office 宏文档。单文件 25 MB、单批最多 10 个是学习阶段的临时上限，正式值需结合存储预算调整。前端校验只改善体验，服务端必须重新校验；不能只信扩展名或浏览器传来的 MIME。文件使用随机存储键、私有存储与用户授权访问，原始文件名只作显示信息。
+
+解析分阶段交付：Markdown/TXT 保留标题与行号；PDF 先提取文字并标页码，扫描件再进入 OCR；图片使用 OCR/视觉解析 adapter。解析结果要能回指文件、页码/段落和原文。OCR/视觉请求可能把用户文件发送给模型供应商，因此在产品中明确提供处理说明和授权入口；未授权时保留原文件，不触发外部模型处理。导入失败可重试，删除文件时一并删除解析文本、chunks、向量与缓存。
+
+| 日 | 30 分钟内照着做 | 完成标准 |
+| --- | --- | --- |
+| 周一 / 81 | 新建 `docs/design/file-import-decisions.md`，列出首版类型白名单、25 MB 单文件/10 个单批临时上限、可预览方式、每种类型的解析结果和拒绝原因；标明哪些值将来需按存储成本配置。 | 有格式矩阵与临时限制；明确 SVG、ZIP、Office 暂不支持。 |
+| 周二 / 82 | 在收集页面加入原生 `<input type="file" multiple>`、键盘可触达的“选择文件”按钮和拖放区；只支持上述白名单类型。 | 鼠标选择、键盘选择和拖放都能加入文件列表。 |
+| 周三 / 83 | 为选中文件显示名称、大小、类型和状态；图片使用本地缩略图，PDF/MD/TXT 显示类型图标与简单摘要预览；提供单文件移除。 | 预览只使用本地对象 URL；移除后释放 URL，不把 Markdown 当 HTML 执行。 |
+| 周四 / 84 | 加入待处理、上传中、解析中、完成、失败状态；用可访问进度条表示进度，并给失败项重试/取消入口。 | 状态变化可在本地演示；刷新后清空，并明确注明尚未接入真实存储。 |
+| 周五 / 85 | 手动整理无文件、合法文件、超限、错误类型、重复选择、取消和键盘操作的验收表；根据结果改文案。 | `docs/design/file-import-decisions.md` 记录验收结果和未解决项。 |
+| 周一 / 86 | 在 `packages/database/src/schema/` 设计 `fileAsset` 元数据：ownerId、随机 storageKey、展示名、检测 MIME、字节数、checksum、状态、时间；不把二进制放进 PostgreSQL。 | schema/ER 草图标出 owner 外键、唯一键和索引理由。 |
+| 周二 / 87 | 在 `servers/ingestion-service/` 设计 StorageAdapter；先用仓库外的私有本地目录做开发实现接口，再记录生产环境如何换成 S3 兼容对象存储。 | API/解析逻辑不依赖某个存储厂商；静态文件目录不暴露在 Web root。 |
+| 周三 / 88 | 在 `servers/api-gateway/` 写上传接口契约：申请上传、确认上传、查询状态、删除；逐一写身份校验、owner 校验、允许类型、最大大小与错误码。 | `docs/api-examples.md` 有契约和 400/401/403/413/415/404 样例。 |
+| 周四 / 89 | 为上传确认设计服务端检测：规范化扩展名、检查文件签名/实际内容、重新计算大小和 checksum、生成随机 storageKey；浏览器 MIME 只作提示。 | 改后缀、伪造 Content-Type、超限、路径穿越文件名均有拒绝规则。 |
+| 周五 / 90 | 定义导入任务状态机和幂等策略；在 `servers/ingestion-service/` 做一个虚构任务从 queued → processing → succeeded/failed 的最小流程。 | 重复确认不会重复创建 chunks；失败可重试且状态可查。 |
+| 周一 / 91 | 在 ingestion service 写 Markdown/TXT parser；移除控制字符但保留段落、标题、行号；Markdown 输出按纯文本安全展示。 | 样例解析结果保留标题和段落定位，不执行 HTML/脚本。 |
+| 周二 / 92 | 选择并核对当前 PDF 解析方案（先做依赖/许可证/维护状态记录）；抽取可选中文本与页码，限制页数、耗时和内存。 | 两份虚构 PDF 有文字/页码结果；加密、空白扫描件进入清晰的“不支持/待 OCR”状态；用本地开发服务器验证，PDF.js Worker 不支持直接从 `file://` 页面加载。 |
+| 周三 / 93 | 为图片和扫描 PDF 定义 OCR/视觉 adapter；先用虚构图片比较识别结果，记录语言、准确性、耗时与费用；设计用户授权后才调用外部模型的开关。 | 外部处理前有清楚授权状态；失败/低置信度结果不伪装成已成功解析。 |
+| 周四 / 94 | 把 parser 输出转成带 `fileId/page/section/offset` 的 chunks，接入已有关键词/RAG 检索；实现删除时清理衍生数据的任务清单。 | 搜索结果可以回到具体文件页码/段落；删除清单覆盖原文件、文本、向量和缓存。 |
+| 周五 / 95 | 按验收表跑完整流程：上传、状态查询、解析、检索引用、删除；补跨用户访问、伪 MIME、错误类型、超限和失败重试检查。 | `docs/ingestion/file-import-v1.md` 写明通过项、失败项、文件限制、架构图和下一步。 |
+
 ## 完成标准
 
 完成 16 周第一阶段作品集目标时，至少满足：
@@ -250,7 +279,7 @@ pnpm --filter api-gateway start:dev
 | 认证与授权 | session 验证、服务端 owner 过滤、越权测试、最小权限 | `apps/web/`、`servers/` | 双用户权限矩阵和拒绝案例 |
 | 后端可靠性 | 幂等、超时、重试、限流、缓存失效、后台任务、故障恢复 | `practices/backend/` 后整合服务 | failure modes、重放/超时验证 |
 | 测试与交付 | 单元/集成/API 回归、CI、容器、健康检查、迁移/回滚 | 全仓与部署配置 | 新环境启动说明及检查结果 |
-| 文档摄取 | 格式解析、规范化、去重、来源追踪、失败重试 | `practices/rag/` → ingestion service | 虚构文档集、状态记录和错误分类 |
+| 文档摄取与上传 | 图片/PDF/Markdown/TXT 白名单、私有存储、异步解析、OCR、来源定位、失败重试与删除 | `servers/ingestion-service/`、API、数据库 → RAG | 虚构文件集、导入状态、来源引用、权限/类型/大小拒绝记录 |
 | 检索与 RAG | chunk、embedding、向量/关键词/混合检索、重排、引用、拒答 | `practices/rag/` → 检索服务/模块 | 版本化数据集与 Recall/MRR 报告 |
 | LLM 应用 | provider 抽象、结构化输出、上下文预算、模型错误/成本处理 | `practices/llmops/`、问答 API | 一次模型调用轨迹和 schema 失败案例 |
 | 评测 | 离线数据集、检索/答案/引用分项指标、人工校准、回归门槛 | `practices/evals/` → CI | 改进前后对照和失败案例 |
@@ -273,6 +302,8 @@ pnpm --filter api-gateway start:dev
 - [Anthropic 文档：工具使用](https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview)
 - [Anthropic 文档：提示注入防护](https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks)
 - [LangChain 文档：检索与 RAG](https://docs.langchain.com/oss/javascript/langchain/retrieval)
+- [OWASP：File Upload Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+- [Mozilla PDF.js：Getting Started](https://mozilla.github.io/pdf.js/getting_started/)
 - [Stanford AI Index 2026：就业与技能章节](https://hai.stanford.edu/ai-index/2026-ai-index-report)
 - [LangChain：State of AI Agents 2026 调研](https://www.langchain.com/state-of-agent-engineering)
 

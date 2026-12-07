@@ -1,0 +1,582 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>知序 · 个人知识库设计稿</title><style>
+:root{color-scheme:light;background:#f5f6f1;color:#202720;font:14px/1.5 Maple,"Maple Mono",ui-sans-serif,system-ui,-apple-system,"PingFang SC","Hiragino Sans GB",sans-serif}*{box-sizing:border-box}body{margin:0;padding:24px;max-width:1600px;margin-inline:auto}.project-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:0 auto 18px;max-width:1400px}.project-head h1{margin:0;font-size:22px;font-weight:550;letter-spacing:-.03em}.project-head p{margin:5px 0 0;color:#727a70;font-size:12px}.screen-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 auto 16px;max-width:1400px}.screen-tabs button{border:1px solid #e1e5dc;border-radius:999px;padding:8px 13px;background:#fff;color:#5d665b;font:inherit;font-size:12px;cursor:pointer}.screen-tabs button[aria-selected=true]{border-color:#3d6849;background:#3d6849;color:#fff}.screen-panel{display:none;max-width:1400px;margin:auto}.screen-panel.is-active{display:block}.screen-panel #knowledge-auth-mockup,.screen-panel #knowledge-library-mockup{width:100%}.screen-panel .viz-carousel [data-variant][hidden]{display:none!important}.screen-panel [data-variant]{display:block}.page-caption{max-width:1400px;margin:0 auto 10px;color:#727a70;font-size:11px}.project-foot{max-width:1400px;margin:12px auto;color:#879083;font-size:11px}@media(max-width:700px){body{padding:12px}.project-head{align-items:flex-start;flex-direction:column}.screen-tabs{flex-wrap:nowrap;overflow:auto;padding-bottom:6px}.screen-tabs button{white-space:nowrap}}
+.handoff-note{padding:32px;border:1px solid #e1e5dc;border-radius:14px;background:#fff;color:#727a70}.product-window{min-height:740px;display:grid;grid-template-columns:220px minmax(0,1fr);overflow:hidden;border:1px solid #e1e5dc;border-radius:18px;background:#f5f6f1;box-shadow:0 18px 55px rgb(24 34 22 / 8%);color:#202720}.product-side{display:flex;flex-direction:column;gap:22px;padding:22px 15px;background:#fff;border-right:1px solid #e6e9e2}.mini-brand{display:flex;align-items:center;gap:9px;font-weight:600}.mini-brand span{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#3d6849;color:white}.product-side .primary{width:100%}.product-side nav{display:grid;gap:4px}.product-side nav a{padding:9px 10px;border-radius:9px;color:#727a70;text-decoration:none}.product-side nav a.selected{background:#edf1e9;color:#202720}.side-note{margin-top:4px;padding:14px 10px;border-top:1px solid #e6e9e2;color:#727a70;font-size:12px}.product-main{min-width:0}.product-top{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;background:#fff;border-bottom:1px solid #e6e9e2;color:#727a70;font-size:12px}.product-top span{color:#586255}.detail-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(280px,.85fr);gap:18px;padding:28px}.paper{border:1px solid #e6e9e2;border-radius:14px;background:#fff;padding:22px}.detail h1,.capture-layout h1,.settings-content h1{margin:8px 0 9px;font-size:25px;line-height:1.3;font-weight:550;letter-spacing:-.03em}.eyebrow{font-size:11px;color:#3d6849}.muted{color:#727a70;font-size:12px}hr{height:1px;border:0;background:#e6e9e2;margin:22px 0}.detail h3{margin:22px 0 9px;font-size:14px;font-weight:550}.detail blockquote{margin:0;padding:10px 14px;border-left:2px solid #3d6849;background:#f7f8f4;color:#465047;line-height:1.8}.source-jump,.answer-card a{color:#3d6849;font-size:12px;text-decoration:none}.actions{display:flex;gap:8px;margin-top:28px}.actions button,.suggestion,.chips button{border:1px solid #e6e9e2;border-radius:8px;padding:8px 11px;background:#fff;color:#586255;font:inherit;font-size:12px}.ai-panel h2,.tip h2{margin:0;font-size:16px;font-weight:550}.answer-card{margin:18px 0;padding:14px;border-radius:11px;background:#f3f5ef;font-size:12px}.answer-card small{color:#727a70}.answer-card p{line-height:1.75}.suggestion{display:block;width:100%;margin:7px 0;text-align:left}.ask-form{display:flex;gap:8px;margin-top:18px}.ask-form input,.capture-form input,.capture-form textarea{width:100%;border:1px solid #e1e5dc;border-radius:8px;padding:11px;background:#fff;color:#202720;font:inherit;font-size:12px}.ask-form input{min-width:0}.primary{border:0;border-radius:9px;padding:10px 14px;background:#3d6849;color:white;font:inherit;font-size:12px;cursor:pointer}.capture-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px;max-width:1100px;margin:28px auto;padding:0 24px}.capture-form{display:grid;gap:18px;margin-top:20px}.capture-form label{display:grid;gap:8px;font-size:12px;font-weight:550}.capture-form textarea{min-height:145px;resize:vertical}.chips{display:flex;gap:7px}.form-end{display:flex;align-items:center;justify-content:space-between;gap:12px}.tip{align-self:start;margin-top:70px;color:#596359;font-size:12px;line-height:1.8}.tip ul{padding-left:18px}.settings-content{max-width:920px;margin:34px auto;padding:0 24px}.setting-row{display:grid;grid-template-columns:1fr 1.3fr 2fr auto;align-items:center;gap:14px;margin-top:12px;padding:18px}.setting-row small{color:#3d6849}.setting-row strong{font-size:13px;font-weight:550}.setting-row span{color:#727a70;font-size:12px}.setting-row button{border:0;background:transparent;color:#3d6849;font:inherit;font-size:12px;cursor:pointer}.setting-row button.danger{color:#9a5147}@media(max-width:850px){.product-window{grid-template-columns:1fr}.product-side{display:none}.detail-layout,.capture-layout{grid-template-columns:1fr;padding:16px}.tip{margin-top:0}.setting-row{grid-template-columns:1fr 1fr}.setting-row span{grid-column:1/2}.setting-row button{grid-column:2;grid-row:2}.product-top{padding:0 16px}}
+/* calm editorial direction */
+:root{background:#f2f0e9;color:#292d27}body{max-width:1500px;padding:30px 34px}.project-head{max-width:1320px;margin-bottom:22px;padding:6px 0 18px;border-bottom:1px solid #e2ded3}.project-head h1{font-size:20px;font-weight:600;letter-spacing:-.035em}.project-head p{color:#77796f}.screen-tabs{max-width:1320px;gap:4px;margin-bottom:22px;border-bottom:1px solid #e2ded3}.screen-tabs button{position:relative;border:0;border-radius:0;padding:10px 15px 12px;background:transparent;color:#77796f;font-size:12px}.screen-tabs button:hover{color:#343b31;background:#eeece4}.screen-tabs button[aria-selected=true]{border:0;background:transparent;color:#344b38;font-weight:600}.screen-tabs button[aria-selected=true]::after{position:absolute;right:14px;bottom:-1px;left:14px;height:2px;background:#65775d;content:""}.screen-panel{max-width:1320px}.page-caption{max-width:1320px;margin-bottom:12px;color:#88877d;letter-spacing:.025em}.project-foot{max-width:1320px;color:#85847a}
+#knowledge-auth-mockup{font-family:Maple,"PingFang SC","Hiragino Sans GB",ui-sans-serif,system-ui,sans-serif;--auth-ink:light-dark(#292d27,#e9eee8);--auth-muted:light-dark(#77796f,#a0aaa0);--auth-line:light-dark(#e4e0d6,#343c35);--auth-paper:light-dark(#fbfaf6,#202722);--auth-canvas:light-dark(#f2f0e9,#171c18);--auth-soft:light-dark(#eeede5,#2c362e);--auth-green:light-dark(#596d54,#a7d3ae);--auth-green-ink:light-dark(#fff,#16221a)}
+#knowledge-auth-mockup .auth-stage{border-radius:14px;box-shadow:0 8px 28px rgb(42 40 31 / 6%)}#knowledge-auth-mockup .auth-story{background:light-dark(#eeece3,#27342a);padding:38px 48px}#knowledge-auth-mockup .auth-story::before,#knowledge-auth-mockup .auth-story::after{display:none}#knowledge-auth-mockup .auth-message h1{font-size:clamp(29px,3.3vw,40px);letter-spacing:-.04em;font-weight:550;line-height:1.32}#knowledge-auth-mockup .auth-quote{border-color:#9a8c6e;color:#65675d}#knowledge-auth-mockup .auth-form-side{padding:46px 52px}
+#knowledge-library-mockup{font-family:Maple,"PingFang SC","Hiragino Sans GB",ui-sans-serif,system-ui,sans-serif;--kb-ink:light-dark(#292d27,#e9eee8);--kb-muted:light-dark(#77796f,#a0aaa0);--kb-line:light-dark(#e4e0d6,#343c35);--kb-canvas:light-dark(#f2f0e9,#171c18);--kb-paper:light-dark(#fbfaf6,#202722);--kb-soft:light-dark(#eeede5,#2c362e);--kb-green:light-dark(#596d54,#a7d3ae);--kb-green-ink:light-dark(#fff,#16221a);--kb-amber:light-dark(#a77b57,#d6a969)}
+#knowledge-library-mockup .kb-window{border-radius:13px;box-shadow:0 8px 28px rgb(42 40 31 / 6%)}#knowledge-library-mockup .kb-rail{padding-top:25px}#knowledge-library-mockup .kb-assistant{margin-top:24px;border:0;border-top:1px solid var(--kb-line);border-bottom:1px solid var(--kb-line);border-radius:0;padding:17px 4px 13px;background:transparent}#knowledge-library-mockup .kb-assistant-head{margin-bottom:8px;color:#586255;font-size:11px;letter-spacing:.025em}#knowledge-library-mockup .kb-spark{display:none}#knowledge-library-mockup .kb-prompt{font-size:14px}#knowledge-library-mockup .kb-ask{border-radius:7px;background:#596d54;font-weight:450}#knowledge-library-mockup .kb-note{border-color:#e4e0d6;border-radius:9px;box-shadow:none;transition:border-color .15s ease}#knowledge-library-mockup .kb-note:hover{transform:none;border-color:#b9c1ad}#knowledge-library-mockup .kb-note h3{font-size:13px;letter-spacing:0}#knowledge-library-mockup .kb-note p{font-size:11px;line-height:1.75}#knowledge-library-mockup .kb-chat-heading h1{font-size:25px;letter-spacing:-.025em}#knowledge-library-mockup .kb-answer-label{color:#596d54}#knowledge-library-mockup .kb-answer-block p{line-height:1.9}#knowledge-library-mockup .kb-message-user{border-radius:10px 10px 3px 10px}
+.product-window{border-radius:13px;box-shadow:0 8px 28px rgb(42 40 31 / 6%);background:#f2f0e9;color:#292d27}.product-side,.product-top{background:#fbfaf6;border-color:#e4e0d6}.product-side{gap:25px}.mini-brand span,.primary{background:#596d54}.product-side nav a.selected{background:#eeede5;color:#344b38}.paper{border-color:#e4e0d6;border-radius:10px;background:#fbfaf6;box-shadow:none}.detail blockquote,.answer-card{background:#f2f1e9}.detail h1,.capture-layout h1,.settings-content h1{font-weight:550}.muted{color:#77796f}.drop-zone{border-color:#c5cabb}.drop-zone.is-dragging{background:#f0f1e8;border-color:#596d54}.file-import{border-color:#e4e0d6;background:#f7f6f0}.file-row{border-color:#e8e4da;background:#fbfaf6}.file-status,.file-local-note{color:#62725d}.screen-panel [data-variant][hidden]{display:none!important}
+@media(max-width:700px){body{padding:14px}.project-head{gap:6px}.screen-tabs{gap:0}.screen-tabs button{padding-inline:10px}}
+#knowledge-library-mockup .kb-assistant-foot{font-size:10px}#knowledge-library-mockup .kb-assistant .kb-answer{font-size:12px;line-height:1.85}#knowledge-library-mockup .kb-section-title h2{font-size:14px}#knowledge-library-mockup .kb-eyebrow{letter-spacing:.06em}#knowledge-library-mockup .kb-nav-title{letter-spacing:.04em}#knowledge-library-mockup .kb-search{border-color:#e4e0d6;background:#fbfaf6}#knowledge-library-mockup .kb-tabs button[aria-pressed=true]::after{background:#65775d}#knowledge-auth-mockup .auth-submit{background:#596d54}#knowledge-auth-mockup .auth-google{border-color:#e4e0d6;background:#fbfaf6}#knowledge-auth-mockup .auth-field input:focus{border-color:#82917b;box-shadow:0 0 0 3px rgb(101 119 93 / 12%)}.screen-panel [data-variant][hidden]{display:none!important}</style></head><body><header class="project-head"><div><h1>知序 <span style="color:#727a70;font-weight:400">· 个人知识库</span></h1><p>整理自己的笔记、资料和想法，不必一次做好。</p></div><p>本地交互原型 · 页面内容为演示数据</p></header><nav class="screen-tabs" aria-label="页面切换"><button type="button" role="tab" aria-selected="true" data-screen="screen-0">登录 / 注册</button><button type="button" role="tab" aria-selected="false" data-screen="screen-1">知识问答</button><button type="button" role="tab" aria-selected="false" data-screen="screen-2">资料库首页</button><button type="button" role="tab" aria-selected="false" data-screen="screen-3">笔记详情</button><button type="button" role="tab" aria-selected="false" data-screen="screen-4">收集与编辑</button><button type="button" role="tab" aria-selected="false" data-screen="screen-5">设置与隐私</button></nav><section id="screen-0" class="screen-panel is-active" role="tabpanel"><div class="page-caption">01 · 登录与注册</div><div id="knowledge-auth-mockup">
+<style>
+    #knowledge-auth-mockup {
+      --auth-ink: light-dark(#202720, #e9eee8);
+      --auth-muted: light-dark(#737b72, #a0aaa0);
+      --auth-line: light-dark(#e5e9e2, #363e37);
+      --auth-paper: light-dark(#ffffff, #202722);
+      --auth-canvas: light-dark(#f4f6f1, #171c18);
+      --auth-soft: light-dark(#edf2e9, #2b352d);
+      --auth-green: light-dark(#3d6849, #a7d3ae);
+      --auth-green-ink: light-dark(#ffffff, #16221a);
+      width: 100%;
+      color: var(--auth-ink);
+      font: 400 14px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    #knowledge-auth-mockup * { box-sizing: border-box; }
+    #knowledge-auth-mockup button,
+    #knowledge-auth-mockup input { font: inherit; }
+    #knowledge-auth-mockup .auth-stage {
+      min-height: 650px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(390px, .96fr);
+      overflow: hidden;
+      border: 1px solid var(--auth-line);
+      border-radius: 20px;
+      background: var(--auth-paper);
+      box-shadow: 0 18px 55px rgb(24 34 22 / 12%);
+    }
+    #knowledge-auth-mockup .auth-story {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 34px 42px 30px;
+      background: light-dark(#e8efe5, #27342a);
+    }
+    #knowledge-auth-mockup .auth-story::before,
+    #knowledge-auth-mockup .auth-story::after { position: absolute; border: 1px solid light-dark(#d4e0d0, #3d5141); border-radius: 50%; content: ""; pointer-events: none; }
+    #knowledge-auth-mockup .auth-story::before { width: 430px; height: 430px; right: -180px; bottom: -205px; }
+    #knowledge-auth-mockup .auth-story::after { width: 300px; height: 300px; right: -115px; bottom: -140px; }
+    #knowledge-auth-mockup .auth-brand { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; letter-spacing: -.02em; }
+    #knowledge-auth-mockup .auth-mark { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--auth-green); color: var(--auth-green-ink); font-size: 15px; }
+    #knowledge-auth-mockup .auth-message { position: relative; z-index: 1; max-width: 430px; margin: 42px 0; }
+    #knowledge-auth-mockup .auth-kicker { color: light-dark(#4f7555, #b5d7b9); font-size: 10px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+    #knowledge-auth-mockup .auth-message h1 { margin: 12px 0 13px; font-size: clamp(30px, 4.1vw, 48px); line-height: 1.18; letter-spacing: -.055em; font-weight: 500; }
+    #knowledge-auth-mockup .auth-message > p { max-width: 360px; margin: 0; color: var(--auth-muted); font-size: 13px; line-height: 1.8; }
+    #knowledge-auth-mockup .auth-quote { position: relative; z-index: 1; max-width: 360px; margin-top: 30px; border-left: 2px solid var(--auth-green); padding: 1px 0 1px 14px; color: light-dark(#485448, #c3cdc2); font-size: 11px; line-height: 1.8; }
+    #knowledge-auth-mockup .auth-points { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px 17px; color: var(--auth-muted); font-size: 10px; }
+    #knowledge-auth-mockup .auth-point { display: inline-flex; align-items: center; gap: 6px; }
+    #knowledge-auth-mockup .auth-check { color: var(--auth-green); font-size: 13px; }
+    #knowledge-auth-mockup .auth-form-side { display: grid; place-items: center; padding: 42px 52px; background: var(--auth-paper); }
+    #knowledge-auth-mockup .auth-form-wrap { width: min(100%, 360px); }
+    #knowledge-auth-mockup .auth-mobile-brand { display: none; }
+    #knowledge-auth-mockup .auth-heading h2 { margin: 0 0 5px; font-size: 25px; line-height: 1.3; letter-spacing: -.04em; font-weight: 500; }
+    #knowledge-auth-mockup .auth-heading p { margin: 0; color: var(--auth-muted); font-size: 12px; }
+    #knowledge-auth-mockup .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin: 24px 0 19px; border-bottom: 1px solid var(--auth-line); }
+    #knowledge-auth-mockup .auth-tab { position: relative; border: 0; padding: 10px 8px 11px; background: transparent; color: var(--auth-muted); font-size: 12px; cursor: pointer; }
+    #knowledge-auth-mockup .auth-tab[aria-selected="true"] { color: var(--auth-ink); font-weight: 500; }
+    #knowledge-auth-mockup .auth-tab[aria-selected="true"]::after { position: absolute; right: 14px; bottom: -1px; left: 14px; height: 2px; border-radius: 2px; background: var(--auth-green); content: ""; }
+    #knowledge-auth-mockup .auth-google { width: 100%; height: 41px; display: flex; align-items: center; justify-content: center; gap: 9px; border: 1px solid var(--auth-line); border-radius: 9px; background: var(--auth-paper); color: var(--auth-ink); font-size: 11px; font-weight: 500; cursor: pointer; }
+    #knowledge-auth-mockup .auth-google:hover { background: var(--auth-canvas); }
+    #knowledge-auth-mockup .auth-google-mark { color: #4285f4; font-size: 15px; font-weight: 600; }
+    #knowledge-auth-mockup .auth-divider { display: flex; align-items: center; gap: 10px; margin: 14px 0; color: var(--auth-muted); font-size: 9px; }
+    #knowledge-auth-mockup .auth-divider::before, #knowledge-auth-mockup .auth-divider::after { height: 1px; flex: 1; background: var(--auth-line); content: ""; }
+    #knowledge-auth-mockup .auth-fields { display: grid; gap: 14px; }
+    #knowledge-auth-mockup .auth-field { display: grid; gap: 6px; }
+    #knowledge-auth-mockup .auth-label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    #knowledge-auth-mockup .auth-field label { font-size: 11px; font-weight: 500; }
+    #knowledge-auth-mockup .auth-field input { width: 100%; height: 42px; border: 1px solid var(--auth-line); border-radius: 9px; padding: 0 12px; background: var(--auth-paper); color: var(--auth-ink); font-size: 12px; outline: none; }
+    #knowledge-auth-mockup .auth-field input::placeholder { color: light-dark(#a0a69d, #788178); }
+    #knowledge-auth-mockup .auth-field input:focus { border-color: var(--auth-green); box-shadow: 0 0 0 3px light-dark(rgb(61 104 73 / 12%), rgb(167 211 174 / 15%)); }
+    #knowledge-auth-mockup .auth-link { border: 0; padding: 0; background: transparent; color: var(--auth-green); font-size: 10px; text-decoration: none; cursor: pointer; }
+    #knowledge-auth-mockup .auth-submit { width: 100%; height: 42px; margin-top: 4px; border: 0; border-radius: 9px; background: var(--auth-green); color: var(--auth-green-ink); font-size: 12px; font-weight: 500; cursor: pointer; transition: filter .15s ease; }
+    #knowledge-auth-mockup .auth-submit:hover { filter: brightness(.96); }
+    #knowledge-auth-mockup .auth-footnote { display: flex; justify-content: center; align-items: center; gap: 6px; margin-top: 18px; color: var(--auth-muted); font-size: 10px; text-align: center; }
+    #knowledge-auth-mockup .auth-footnote i { color: var(--auth-green); font-style: normal; }
+    #knowledge-auth-mockup .auth-policy { margin: 19px 0 0; color: var(--auth-muted); font-size: 9px; line-height: 1.7; text-align: center; }
+    #knowledge-auth-mockup .auth-policy a { color: var(--auth-muted); text-decoration: underline; text-underline-offset: 2px; }
+    #knowledge-auth-mockup .auth-message-state { display: none; margin-top: 12px; border-radius: 8px; padding: 9px 11px; background: var(--auth-soft); color: var(--auth-ink); font-size: 10px; }
+    #knowledge-auth-mockup .auth-message-state.is-visible { display: block; }
+    #knowledge-auth-mockup .auth-panel[hidden] { display: none !important; }
+    #knowledge-auth-mockup .auth-bottom { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; color: var(--auth-muted); font-size: 9px; }
+    #knowledge-auth-mockup .auth-bottom a { color: var(--auth-muted); text-decoration: none; }
+    @media (max-width: 720px) {
+      #knowledge-auth-mockup .auth-stage { grid-template-columns: 1fr; min-height: 0; }
+      #knowledge-auth-mockup .auth-story { min-height: 210px; padding: 22px 25px; }
+      #knowledge-auth-mockup .auth-message { margin: 28px 0 18px; }
+      #knowledge-auth-mockup .auth-message h1 { max-width: 430px; font-size: 30px; }
+      #knowledge-auth-mockup .auth-message > p { max-width: 470px; }
+      #knowledge-auth-mockup .auth-quote { display: none; }
+      #knowledge-auth-mockup .auth-points { gap: 8px 14px; }
+      #knowledge-auth-mockup .auth-form-side { padding: 34px 24px 28px; }
+    }
+    @media (max-width: 420px) {
+      #knowledge-auth-mockup .auth-stage { border-radius: 14px; }
+      #knowledge-auth-mockup .auth-story { min-height: 185px; padding: 19px 18px; }
+      #knowledge-auth-mockup .auth-message { margin: 23px 0 5px; }
+      #knowledge-auth-mockup .auth-message h1 { margin: 8px 0; font-size: 26px; }
+      #knowledge-auth-mockup .auth-message > p { font-size: 11px; }
+      #knowledge-auth-mockup .auth-points { font-size: 9px; }
+      #knowledge-auth-mockup .auth-form-side { padding: 27px 19px 23px; }
+      #knowledge-auth-mockup .auth-heading h2 { font-size: 22px; }
+      #knowledge-auth-mockup .auth-bottom { flex-direction: column; align-items: center; gap: 5px; }
+    }
+  </style>
+
+  <div class="viz-dotted-background">
+    <section class="auth-stage" aria-label="知序登录与注册">
+      <div class="auth-story">
+        <div class="auth-brand"><span class="auth-mark" aria-hidden="true">知</span><span>知序</span></div>
+        <div class="auth-message"><div class="auth-kicker">Your knowledge, in context</div><h1>让自己的知识，<br>随时找得到。</h1><p>收好笔记、网页和文件。想找时，可以按标题、标签和内容慢慢找回来。</p><div class="auth-quote">“答案会标出它来自哪里。整理与分类，由你自己决定。”</div></div>
+        <div class="auth-points"><span class="auth-point"><i class="auth-check" aria-hidden="true">✓</i>资料只对你开放</span><span class="auth-point"><i class="auth-check" aria-hidden="true">✓</i>每条回答都能回到来源</span><span class="auth-point"><i class="auth-check" aria-hidden="true">✓</i>随时管理自己的内容</span></div>
+      </div>
+      <div class="auth-form-side">
+        <div class="auth-form-wrap">
+          <div class="auth-heading"><h2 data-heading>欢迎回来</h2><p data-subheading>登录后继续整理和探索你的知识。</p></div>
+          <div class="auth-tabs" role="tablist" aria-label="账户操作">
+            <button class="auth-tab" id="auth-login-tab" type="button" role="tab" aria-controls="auth-login-panel" aria-selected="true" data-auth-tab="login">登录</button>
+            <button class="auth-tab" id="auth-register-tab" type="button" role="tab" aria-controls="auth-register-panel" aria-selected="false" data-auth-tab="register">创建账户</button>
+          </div>
+          <section class="auth-panel" id="auth-login-panel" role="tabpanel" aria-labelledby="auth-login-tab" data-auth-panel="login">
+            <button class="auth-google" type="button" data-auth-action="google"><span class="auth-google-mark" aria-hidden="true">G</span>使用 Google 继续</button>
+            <div class="auth-divider">或使用邮箱登录</div>
+            <form class="auth-fields" data-auth-form="login">
+              <div class="auth-field"><label for="auth-login-email">邮箱</label><input id="auth-login-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+              <div class="auth-field"><div class="auth-label-row"><label for="auth-login-password">密码</label><button class="auth-link" type="button" data-auth-action="reset">忘记密码？</button></div><input id="auth-login-password" name="password" type="password" autocomplete="current-password" placeholder="输入你的密码" required></div>
+              <button class="auth-submit" type="submit">登录</button>
+            </form>
+            <div class="auth-message-state" role="status" aria-live="polite"></div>
+            <div class="auth-footnote"><i aria-hidden="true">⌑</i>你的知识只属于你的个人空间</div>
+          </section>
+          <section class="auth-panel" id="auth-register-panel" role="tabpanel" aria-labelledby="auth-register-tab" data-auth-panel="register" hidden>
+            <button class="auth-google" type="button" data-auth-action="google"><span class="auth-google-mark" aria-hidden="true">G</span>使用 Google 创建账户</button>
+            <div class="auth-divider">或使用邮箱注册</div>
+            <form class="auth-fields" data-auth-form="register">
+              <div class="auth-field"><label for="auth-register-name">怎么称呼你</label><input id="auth-register-name" name="name" autocomplete="name" placeholder="你的名字" required></div>
+              <div class="auth-field"><label for="auth-register-email">邮箱</label><input id="auth-register-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required></div>
+              <div class="auth-field"><label for="auth-register-password">设置密码</label><input id="auth-register-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="至少 8 位字符" required></div>
+              <button class="auth-submit" type="submit">创建个人空间</button>
+            </form>
+            <div class="auth-message-state" role="status" aria-live="polite"></div>
+            <div class="auth-footnote"><i aria-hidden="true">⌑</i>注册后，你可以随时导出或删除自己的资料</div>
+          </section>
+          <div class="auth-bottom"><span>© 2026 知序 · 个人知识空间</span><span><a href="#privacy" data-auth-action="policy">隐私说明</a>　·　<a href="#help" data-auth-action="policy">需要帮助？</a></span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById("knowledge-auth-mockup");
+      if (!root) return;
+      const heading = root.querySelector("[data-heading]");
+      const subheading = root.querySelector("[data-subheading]");
+      const switchTab = (name) => {
+        root.querySelectorAll("[data-auth-tab]").forEach((tab) => {
+          const selected = tab.dataset.authTab === name;
+          tab.setAttribute("aria-selected", String(selected));
+        });
+        root.querySelectorAll("[data-auth-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.authPanel !== name;
+          panel.querySelector(".auth-message-state").classList.remove("is-visible");
+        });
+        heading.textContent = name === "login" ? "欢迎回来" : "创建你的个人空间";
+        subheading.textContent = name === "login" ? "登录后继续整理和探索你的知识。" : "只需几步，就能开始收集自己的知识。";
+      };
+      root.querySelectorAll("[data-auth-tab]").forEach((tab) => tab.addEventListener("click", () => switchTab(tab.dataset.authTab)));
+      root.querySelectorAll("[data-auth-form]").forEach((form) => form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const panel = form.closest("[data-auth-panel]");
+        const state = panel.querySelector(".auth-message-state");
+        state.textContent = form.dataset.authForm === "login" ? "设计稿演示：此处连接登录服务。" : "设计稿演示：此处创建账户并发送邮箱验证。";
+        state.classList.add("is-visible");
+      }));
+      root.querySelectorAll("[data-auth-action]").forEach((button) => button.addEventListener("click", (event) => {
+        event.preventDefault();
+        const panel = button.closest("[data-auth-panel]") || root;
+        const state = panel.querySelector(".auth-message-state");
+        if (!state) return;
+        state.textContent = button.dataset.authAction === "reset" ? "密码重置流程：输入邮箱后发送重置链接。" : button.dataset.authAction === "google" ? "设计稿演示：此处跳转 Google OAuth 授权，并在验证后创建或登录个人空间。" : "请查看产品帮助与隐私说明。";
+        state.classList.add("is-visible");
+      }));
+    })();
+  </script>
+</div></section><section id="screen-1" class="screen-panel" role="tabpanel"><div class="page-caption">02 · 知识问答</div><div id="knowledge-library-mockup">
+  <style>
+    #knowledge-library-mockup {
+      --kb-ink: light-dark(#202720, #e9eee8);
+      --kb-muted: light-dark(#727a70, #a0aaa0);
+      --kb-line: light-dark(#e6e9e2, #343c35);
+      --kb-canvas: light-dark(#f5f6f1, #171c18);
+      --kb-paper: light-dark(#ffffff, #202722);
+      --kb-soft: light-dark(#edf1e9, #2c362e);
+      --kb-green: light-dark(#3d6849, #a7d3ae);
+      --kb-green-ink: light-dark(#ffffff, #16221a);
+      --kb-amber: light-dark(#c58a42, #d6a969);
+      color: var(--kb-ink);
+      font: 400 14px/1.5 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      width: 100%;
+    }
+    #knowledge-library-mockup * { box-sizing: border-box; }
+    #knowledge-library-mockup button,
+    #knowledge-library-mockup input,
+    #knowledge-library-mockup textarea { font: inherit; }
+    #knowledge-library-mockup .kb-window {
+      position: relative;
+      min-height: 740px;
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      overflow: hidden;
+      border: 1px solid var(--kb-line);
+      border-radius: 18px;
+      background: var(--kb-canvas);
+      box-shadow: 0 18px 55px rgb(24 34 22 / 12%);
+    }
+    #knowledge-library-mockup .kb-rail {
+      background: var(--kb-paper);
+      border-right: 1px solid var(--kb-line);
+      padding: 22px 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    #knowledge-library-mockup .kb-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px; font-weight: 600; letter-spacing: -.02em; }
+    #knowledge-library-mockup .kb-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px; color: var(--kb-green-ink); background: var(--kb-green); font-size: 15px; }
+    #knowledge-library-mockup .kb-brand small { display: block; color: var(--kb-muted); font-size: 11px; font-weight: 400; letter-spacing: 0; }
+    #knowledge-library-mockup .kb-new {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      border: 0; border-radius: 10px; padding: 11px 12px; background: var(--kb-green); color: var(--kb-green-ink); font-weight: 500;
+      cursor: pointer;
+    }
+    #knowledge-library-mockup .kb-nav-title { margin: 0 10px 8px; color: var(--kb-muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    #knowledge-library-mockup .kb-nav { display: grid; gap: 4px; }
+    #knowledge-library-mockup .kb-nav button {
+      width: 100%; display: flex; align-items: center; gap: 11px; border: 0; border-radius: 9px; padding: 9px 10px;
+      background: transparent; color: var(--kb-muted); text-align: left; cursor: pointer;
+    }
+    #knowledge-library-mockup .kb-nav button[aria-current="page"] { color: var(--kb-ink); background: var(--kb-soft); font-weight: 500; }
+    #knowledge-library-mockup .kb-nav .kb-count { margin-left: auto; font-size: 11px; color: var(--kb-muted); }
+    #knowledge-library-mockup .kb-side-bottom { margin-top: auto; }
+    #knowledge-library-mockup .kb-user { display: flex; align-items: center; gap: 10px; padding: 12px 8px 2px; border-top: 1px solid var(--kb-line); }
+    #knowledge-library-mockup .kb-avatar { width: 30px; height: 30px; flex: 0 0 auto; display: grid; place-items: center; border-radius: 50%; background: #e7d8c5; color: #584635; font-size: 12px; font-weight: 500; }
+    #knowledge-library-mockup .kb-user-name { font-size: 12px; font-weight: 500; }
+    #knowledge-library-mockup .kb-user-plan { color: var(--kb-muted); font-size: 11px; }
+    #knowledge-library-mockup .kb-main { min-width: 0; }
+    #knowledge-library-mockup .kb-topbar {
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 0 34px; border-bottom: 1px solid var(--kb-line); background: var(--kb-paper);
+    }
+    #knowledge-library-mockup .kb-crumb { display: flex; gap: 8px; align-items: center; color: var(--kb-muted); font-size: 12px; }
+    #knowledge-library-mockup .kb-crumb strong { color: var(--kb-ink); font-weight: 500; }
+    #knowledge-library-mockup .kb-top-actions { display: flex; align-items: center; gap: 8px; }
+    #knowledge-library-mockup .kb-icon-btn { width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--kb-muted); cursor: pointer; }
+    #knowledge-library-mockup .kb-icon-btn:hover { background: var(--kb-soft); color: var(--kb-ink); }
+    #knowledge-library-mockup .kb-content { max-width: 1160px; margin: 0 auto; padding: 42px 42px 56px; }
+    #knowledge-library-mockup .kb-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+    #knowledge-library-mockup .kb-eyebrow { color: var(--kb-green); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+    #knowledge-library-mockup h1 { margin: 7px 0 6px; font-size: clamp(27px, 3vw, 34px); line-height: 1.15; letter-spacing: -.045em; font-weight: 500; }
+    #knowledge-library-mockup .kb-subtitle { margin: 0; color: var(--kb-muted); font-size: 13px; }
+    #knowledge-library-mockup .kb-view-switch { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--kb-line); border-radius: 9px; background: var(--kb-paper); }
+    #knowledge-library-mockup .kb-view-switch button { border: 0; border-radius: 6px; padding: 6px 9px; background: transparent; color: var(--kb-muted); font-size: 11px; cursor: pointer; }
+    #knowledge-library-mockup .kb-view-switch button[aria-pressed="true"] { background: var(--kb-soft); color: var(--kb-ink); }
+    #knowledge-library-mockup .kb-assistant {
+      position: relative; margin-top: 28px; padding: 19px 20px 14px; border: 1px solid #dbe5d8; border-radius: 14px;
+      background: linear-gradient(112deg, light-dark(#edf3e9, #26342a), var(--kb-paper) 78%);
+    }
+    #knowledge-library-mockup .kb-assistant-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; font-size: 12px; font-weight: 500; }
+    #knowledge-library-mockup .kb-spark { color: var(--kb-green); font-size: 16px; }
+    #knowledge-library-mockup .kb-prompt-row { display: flex; align-items: center; gap: 10px; }
+    #knowledge-library-mockup .kb-prompt {
+      flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--kb-ink); font-size: 15px;
+    }
+    #knowledge-library-mockup .kb-prompt::placeholder { color: var(--kb-muted); }
+    #knowledge-library-mockup .kb-ask { border: 0; border-radius: 8px; padding: 8px 13px; background: var(--kb-green); color: var(--kb-green-ink); font-size: 12px; font-weight: 500; cursor: pointer; }
+    #knowledge-library-mockup .kb-assistant-foot { display: flex; justify-content: space-between; gap: 10px; margin-top: 13px; color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-answer { display: none; margin-top: 14px; border-top: 1px solid var(--kb-line); padding-top: 13px; color: var(--kb-ink); font-size: 12px; }
+    #knowledge-library-mockup .kb-answer.is-visible { display: block; }
+    #knowledge-library-mockup .kb-answer-source { display: inline-flex; gap: 5px; align-items: center; margin: 8px 6px 0 0; color: var(--kb-green); font-size: 10px; }
+    #knowledge-library-mockup .kb-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 34px; }
+    #knowledge-library-mockup .kb-tabs { display: flex; align-items: center; gap: 19px; overflow-x: auto; }
+    #knowledge-library-mockup .kb-tabs button { position: relative; flex: 0 0 auto; border: 0; padding: 0 0 9px; background: transparent; color: var(--kb-muted); font-size: 12px; cursor: pointer; }
+    #knowledge-library-mockup .kb-tabs button[aria-pressed="true"] { color: var(--kb-ink); font-weight: 500; }
+    #knowledge-library-mockup .kb-tabs button[aria-pressed="true"]::after { position: absolute; right: 0; bottom: 0; left: 0; height: 2px; border-radius: 2px; background: var(--kb-green); content: ""; }
+    #knowledge-library-mockup .kb-search { width: min(230px, 35%); display: flex; align-items: center; gap: 8px; border: 1px solid var(--kb-line); border-radius: 9px; padding: 8px 10px; background: var(--kb-paper); color: var(--kb-muted); }
+    #knowledge-library-mockup .kb-search input { width: 100%; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--kb-ink); font-size: 11px; }
+    #knowledge-library-mockup .kb-section-title { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 12px; }
+    #knowledge-library-mockup .kb-section-title h2 { margin: 0; font-size: 13px; font-weight: 500; }
+    #knowledge-library-mockup .kb-section-title span { color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    #knowledge-library-mockup .kb-note {
+      min-height: 178px; display: flex; flex-direction: column; padding: 15px 15px 12px; border: 1px solid var(--kb-line); border-radius: 12px;
+      background: var(--kb-paper); transition: transform .16s ease, border-color .16s ease;
+    }
+    #knowledge-library-mockup .kb-note:hover { transform: translateY(-2px); border-color: light-dark(#c4d3c1, #526454); }
+    #knowledge-library-mockup .kb-note-top { display: flex; justify-content: space-between; align-items: center; }
+    #knowledge-library-mockup .kb-type { display: inline-flex; align-items: center; gap: 5px; color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--kb-green); }
+    #knowledge-library-mockup .kb-dot.amber { background: var(--kb-amber); }
+    #knowledge-library-mockup .kb-dot.blue { background: light-dark(#7793a8, #94b4ca); }
+    #knowledge-library-mockup .kb-more { border: 0; background: transparent; color: var(--kb-muted); font-size: 17px; line-height: 1; cursor: pointer; }
+    #knowledge-library-mockup .kb-note h3 { margin: 15px 0 7px; font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: -.015em; }
+    #knowledge-library-mockup .kb-note p { margin: 0; color: var(--kb-muted); font-size: 11px; line-height: 1.6; }
+    #knowledge-library-mockup .kb-note-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; padding-top: 15px; color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-tags { display: flex; gap: 5px; flex-wrap: wrap; }
+    #knowledge-library-mockup .kb-tag { border-radius: 5px; padding: 3px 6px; background: var(--kb-soft); color: var(--kb-muted); font-size: 9px; }
+    #knowledge-library-mockup .kb-empty { display: none; grid-column: 1/-1; padding: 34px 12px; color: var(--kb-muted); text-align: center; }
+    #knowledge-library-mockup .kb-modal-backdrop { position: absolute; inset: 0; z-index: 3; display: none; place-items: center; padding: 16px; background: rgb(22 30 23 / 38%); }
+    #knowledge-library-mockup .kb-modal-backdrop.is-open { display: grid; }
+    #knowledge-library-mockup .kb-modal { width: min(440px, 100%); border: 1px solid var(--kb-line); border-radius: 14px; padding: 20px; background: var(--kb-paper); box-shadow: 0 24px 70px rgb(0 0 0 / 20%); }
+    #knowledge-library-mockup .kb-modal h2 { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
+    #knowledge-library-mockup .kb-modal p { margin: 0 0 17px; color: var(--kb-muted); font-size: 11px; }
+    #knowledge-library-mockup .kb-field { display: grid; gap: 6px; margin-top: 12px; }
+    #knowledge-library-mockup .kb-field label { font-size: 11px; font-weight: 500; }
+    #knowledge-library-mockup .kb-field input, #knowledge-library-mockup .kb-field textarea { width: 100%; border: 1px solid var(--kb-line); border-radius: 8px; padding: 9px 10px; background: var(--kb-paper); color: var(--kb-ink); font-size: 12px; }
+    #knowledge-library-mockup .kb-field textarea { min-height: 92px; resize: vertical; }
+    #knowledge-library-mockup .kb-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 17px; }
+    #knowledge-library-mockup .kb-cancel { border: 1px solid var(--kb-line); border-radius: 8px; padding: 8px 11px; background: var(--kb-paper); color: var(--kb-ink); font-size: 11px; cursor: pointer; }
+    #knowledge-library-mockup .kb-toast { position: absolute; z-index: 5; right: 18px; bottom: 18px; display: none; border-radius: 9px; padding: 10px 14px; background: var(--kb-ink); color: var(--kb-paper); font-size: 11px; }
+    #knowledge-library-mockup .kb-toast.is-visible { display: block; }
+    #knowledge-library-mockup .kb-chat-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    #knowledge-library-mockup .kb-chat-heading h1 { font-size: 27px; }
+    #knowledge-library-mockup .kb-chat-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 28px; margin-top: 25px; align-items: start; }
+    #knowledge-library-mockup .kb-thread { min-width: 0; }
+    #knowledge-library-mockup .kb-thread-meta { display: flex; align-items: center; gap: 8px; color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-thread-meta .kb-dot { width: 6px; height: 6px; }
+    #knowledge-library-mockup .kb-message-user { max-width: 84%; margin: 16px 0 22px auto; border-radius: 13px 13px 3px 13px; padding: 11px 14px; background: var(--kb-soft); font-size: 12px; }
+    #knowledge-library-mockup .kb-message-user small { display: block; margin-bottom: 3px; color: var(--kb-muted); font-size: 9px; }
+    #knowledge-library-mockup .kb-answer-block { border-top: 1px solid var(--kb-line); padding-top: 17px; }
+    #knowledge-library-mockup .kb-answer-label { display: flex; align-items: center; gap: 7px; margin-bottom: 10px; color: var(--kb-green); font-size: 11px; font-weight: 500; }
+    #knowledge-library-mockup .kb-answer-block p { margin: 0 0 12px; font-size: 13px; line-height: 1.85; }
+    #knowledge-library-mockup .kb-inline-cite { display: inline-grid; place-items: center; min-width: 19px; height: 19px; margin: 0 2px; border: 1px solid light-dark(#c9d9c7, #526454); border-radius: 6px; background: light-dark(#edf3e9, #26342a); color: var(--kb-green); font-size: 9px; text-decoration: none; vertical-align: 1px; }
+    #knowledge-library-mockup .kb-answer-actions { display: flex; gap: 5px; margin-top: 14px; }
+    #knowledge-library-mockup .kb-answer-actions button { display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 7px; padding: 6px 8px; background: transparent; color: var(--kb-muted); font-size: 10px; cursor: pointer; }
+    #knowledge-library-mockup .kb-answer-actions button:hover { background: var(--kb-soft); color: var(--kb-ink); }
+    #knowledge-library-mockup .kb-sources { border-left: 1px solid var(--kb-line); padding-left: 19px; }
+    #knowledge-library-mockup .kb-sources-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+    #knowledge-library-mockup .kb-sources-head h2 { margin: 0; font-size: 12px; font-weight: 500; }
+    #knowledge-library-mockup .kb-source-count { color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-source-card { padding: 12px 0; border-top: 1px solid var(--kb-line); scroll-margin-top: 16px; }
+    #knowledge-library-mockup .kb-source-kind { display: flex; justify-content: space-between; align-items: center; color: var(--kb-muted); font-size: 9px; }
+    #knowledge-library-mockup .kb-source-card h3 { margin: 7px 0 5px; font-size: 11px; line-height: 1.5; font-weight: 500; }
+    #knowledge-library-mockup .kb-source-excerpt { margin: 0; color: var(--kb-muted); font-size: 10px; line-height: 1.65; }
+    #knowledge-library-mockup .kb-source-more { display: none; margin-top: 7px; color: var(--kb-ink); }
+    #knowledge-library-mockup .kb-source-card.is-expanded .kb-source-more { display: block; }
+    #knowledge-library-mockup .kb-source-open { display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; border: 0; padding: 0; background: transparent; color: var(--kb-green); font-size: 10px; cursor: pointer; }
+    #knowledge-library-mockup .kb-context-wrap { position: relative; }
+    #knowledge-library-mockup .kb-context-button { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--kb-line); border-radius: 8px; padding: 7px 9px; background: var(--kb-paper); color: var(--kb-ink); font-size: 10px; cursor: pointer; }
+    #knowledge-library-mockup .kb-context-menu { position: absolute; z-index: 2; top: calc(100% + 6px); right: 0; width: 190px; padding: 8px; border: 1px solid var(--kb-line); border-radius: 10px; background: var(--kb-paper); box-shadow: 0 12px 28px rgb(0 0 0 / 12%); }
+    #knowledge-library-mockup .kb-context-menu label { display: flex; align-items: center; gap: 8px; padding: 7px; color: var(--kb-ink); font-size: 10px; cursor: pointer; }
+    #knowledge-library-mockup .kb-context-menu input { accent-color: var(--kb-green); }
+    #knowledge-library-mockup .kb-compose { margin-top: 23px; padding: 11px 12px 9px; border: 1px solid var(--kb-line); border-radius: 12px; background: var(--kb-paper); }
+    #knowledge-library-mockup .kb-compose textarea { width: 100%; min-height: 45px; resize: vertical; border: 0; outline: 0; background: transparent; color: var(--kb-ink); font-size: 12px; }
+    #knowledge-library-mockup .kb-compose-foot { display: flex; align-items: center; justify-content: space-between; gap: 9px; border-top: 1px solid var(--kb-line); padding-top: 8px; color: var(--kb-muted); font-size: 9px; }
+    #knowledge-library-mockup .kb-compose-actions { display: flex; align-items: center; gap: 6px; }
+    #knowledge-library-mockup .kb-send { display: grid; place-items: center; width: 27px; height: 27px; border: 0; border-radius: 7px; background: var(--kb-green); color: var(--kb-green-ink); cursor: pointer; }
+    #knowledge-library-mockup .kb-history { margin-top: 26px; }
+    #knowledge-library-mockup .kb-history .kb-section-title { margin-top: 0; }
+    #knowledge-library-mockup .kb-history-row { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--kb-line); padding: 10px 0; color: var(--kb-muted); font-size: 10px; }
+    #knowledge-library-mockup .kb-history-row strong { color: var(--kb-ink); font-weight: 400; }
+    #knowledge-library-mockup .kb-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+    #knowledge-library-mockup [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      #knowledge-library-mockup .kb-window { grid-template-columns: 62px minmax(0, 1fr); min-height: 760px; }
+      #knowledge-library-mockup .kb-rail { padding: 18px 8px 12px; align-items: center; }
+      #knowledge-library-mockup .kb-brand { padding: 0; }
+      #knowledge-library-mockup .kb-brand > span:not(.kb-mark), #knowledge-library-mockup .kb-new span, #knowledge-library-mockup .kb-nav-title, #knowledge-library-mockup .kb-nav button span:not(:first-child), #knowledge-library-mockup .kb-user > div:last-child { display: none; }
+      #knowledge-library-mockup .kb-new { width: 42px; height: 42px; padding: 0; font-size: 18px; }
+      #knowledge-library-mockup .kb-nav button { justify-content: center; padding: 11px 4px; }
+      #knowledge-library-mockup .kb-user { padding: 12px 0 0; }
+      #knowledge-library-mockup .kb-topbar { padding: 0 18px; }
+      #knowledge-library-mockup .kb-content { padding: 30px 20px 40px; }
+      #knowledge-library-mockup .kb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #knowledge-library-mockup .kb-chat-layout { grid-template-columns: minmax(0, 1fr); }
+      #knowledge-library-mockup .kb-sources { border-left: 0; border-top: 1px solid var(--kb-line); padding: 16px 0 0; }
+    }
+    @media (max-width: 520px) {
+      #knowledge-library-mockup .kb-window { grid-template-columns: 1fr; }
+      #knowledge-library-mockup .kb-rail { display: none; }
+      #knowledge-library-mockup .kb-topbar { height: 54px; padding: 0 14px; }
+      #knowledge-library-mockup .kb-content { padding: 25px 14px 34px; }
+      #knowledge-library-mockup .kb-heading-row { align-items: flex-start; flex-direction: column; }
+      #knowledge-library-mockup .kb-assistant { padding: 15px; }
+      #knowledge-library-mockup .kb-grid { grid-template-columns: 1fr; }
+      #knowledge-library-mockup .kb-note { min-height: 155px; }
+      #knowledge-library-mockup .kb-toolbar { align-items: flex-start; flex-direction: column; }
+      #knowledge-library-mockup .kb-search { width: 100%; }
+    }
+  </style>
+
+  <div class="viz-carousel" aria-label="个人知识库界面方案" data-previous-label="上一个方案" data-next-label="下一个方案">
+    <section data-variant="AI 工作台" aria-label="AI 工作台设计">
+      <div class="kb-window">
+        <aside class="kb-rail" aria-label="主导航"><div class="kb-brand"><span class="kb-mark" aria-hidden="true">知</span><span>知序<small>Personal knowledge</small></span></div><button class="kb-new" type="button" data-action="open-create"><span aria-hidden="true">＋</span><span>新建知识</span></button><nav class="kb-nav"><div class="kb-nav-title">工作区</div><button type="button" data-toast="知识库页面正在设计中"><i data-lucide="library" aria-hidden="true"></i><span>全部知识</span><span class="kb-count">24</span></button><button type="button" aria-current="page"><i data-lucide="messages-square" aria-hidden="true"></i><span>知识问答</span></button><button type="button" data-toast="收藏视图正在设计中"><i data-lucide="bookmark" aria-hidden="true"></i><span>我的收藏</span></button></nav><div class="kb-side-bottom"><div class="kb-user"><div class="kb-avatar">林</div><div><div class="kb-user-name">林同学</div><div class="kb-user-plan">个人空间</div></div></div></div></aside>
+        <main class="kb-main">
+          <header class="kb-topbar"><div class="kb-crumb"><span>工作区</span><span aria-hidden="true">/</span><strong>知识问答</strong></div><div class="kb-top-actions"><button class="kb-icon-btn" type="button" aria-label="新建对话" data-toast="已准备新对话"><i data-lucide="square-pen" aria-hidden="true"></i></button><button class="kb-icon-btn" type="button" aria-label="更多选项" data-toast="更多选项"><i data-lucide="ellipsis" aria-hidden="true"></i></button></div></header>
+          <div class="kb-content">
+            <div class="kb-chat-heading"><div><div class="kb-eyebrow">从资料里找答案</div><h1>专注习惯</h1><p class="kb-subtitle">从你保存的资料里找线索，每条回答都可以回到原文核对。</p></div><div class="kb-context-wrap"><button class="kb-context-button" type="button" data-action="toggle-context" aria-expanded="false"><i data-lucide="library" aria-hidden="true"></i><span>全部资料 · 24</span><i data-lucide="chevron-down" aria-hidden="true"></i></button><div class="kb-context-menu" data-context-menu hidden><label><input type="checkbox" checked data-scope-count="12">笔记 <span class="kb-count">12</span></label><label><input type="checkbox" checked data-scope-count="8">网页剪藏 <span class="kb-count">8</span></label><label><input type="checkbox" checked data-scope-count="4">文件 <span class="kb-count">4</span></label></div></div></div>
+            <div class="kb-chat-layout">
+              <div class="kb-thread">
+                <div class="kb-thread-meta"><span class="kb-dot"></span>查看了 24 条资料 <span>·</span>找到 2 条可能相关的内容</div>
+                <div class="kb-message-user"><small>你 · 今天 10:42</small>专注习惯希望结合我之前保存的笔记。</div>
+                <div class="kb-answer-block kb-answer is-visible" aria-live="polite">
+                  <div class="kb-answer-label"><span class="kb-spark" aria-hidden="true">✳</span>相关内容 · 2 条</div>
+                  <p>你保存的内容里反复提到两个有效做法：<strong>减少任务切换</strong>，以及为重要任务安排完整、不被打断的时间段。<a class="kb-inline-cite" href="#source-focus" aria-label="查看来源一">1</a></p>
+                  <p>可以先从每天安排一个 45 分钟的专注时段开始。开始前把手机放远，并提前写下这段时间要完成的一件事。环境设计也能降低启动阻力。<a class="kb-inline-cite" href="#source-habit" aria-label="查看来源二">2</a></p>
+                  <p>你的笔记没有比较不同专注时长的效果，因此 45 分钟只是一个可尝试的起点，不是资料中的结论。</p>
+                  <div class="kb-answer-actions"><button type="button" data-toast="已复制回答"><i data-lucide="copy" aria-hidden="true"></i>复制</button><button type="button" data-toast="反馈已记录为设计稿状态"><i data-lucide="thumbs-up" aria-hidden="true"></i>有帮助</button><button type="button" data-toast="反馈已记录为设计稿状态"><i data-lucide="thumbs-down" aria-hidden="true"></i>需改进</button><button type="button" data-toast="已准备将回答保存为新知识"><i data-lucide="bookmark-plus" aria-hidden="true"></i>保存为知识</button></div>
+                </div>
+                <form class="kb-compose" data-action="ask"><label class="kb-sr-only" for="kb-follow-up">继续提问</label><textarea id="kb-follow-up" name="question" placeholder="继续追问，或让 AI 帮你整理成行动清单…"></textarea><div class="kb-compose-foot"><span>看看引用原文，再决定是否采纳</span><div class="kb-compose-actions"><button class="kb-icon-btn" type="button" aria-label="添加资料" data-toast="可从个人资料库选择文件"><i data-lucide="paperclip" aria-hidden="true"></i></button><button class="kb-send" type="submit" aria-label="发送问题"><i data-lucide="arrow-up" aria-hidden="true"></i></button></div></div></form>
+                <div class="kb-history"><div class="kb-section-title"><h2>最近对话</h2><button class="kb-source-open" type="button" data-toast="完整对话列表">查看全部 <span aria-hidden="true">↗</span></button></div><div class="kb-history-row"><strong>我收藏的设计系统文章有哪些共同原则？</strong><span>昨天</span></div><div class="kb-history-row"><strong>整理一下我关于 RAG 评测的记录</strong><span>12 月 3 日</span></div></div>
+              </div>
+              <aside class="kb-sources" aria-label="回答来源"><div class="kb-sources-head"><h2>相关来源</h2><span class="kb-source-count">2 条来源</span></div>
+                <article class="kb-source-card" id="source-focus"><div class="kb-source-kind"><span><span class="kb-dot"></span> 笔记</span><span>相关段落 2</span></div><h3>深度工作：如何建立专注的节奏</h3><p class="kb-source-excerpt">把注意力当作有限资源。与其追求更长时间，不如减少切换，为重要任务留出完整时段。</p><p class="kb-source-excerpt kb-source-more">原文位置：第 2 段 · 更新于今天 10:42。该段落支持“减少切换”和“完整时段”两项建议。</p><button type="button" class="kb-source-open" data-action="toggle-source">展开原文 <span aria-hidden="true">⌄</span></button></article>
+                <article class="kb-source-card" id="source-habit"><div class="kb-source-kind"><span><span class="kb-dot amber"></span> 笔记</span><span>相关段落 1</span></div><h3>习惯与环境设计</h3><p class="kb-source-excerpt">让想做的事更容易开始，让不想做的事多一步阻力。环境的默认选项会影响行为。</p><p class="kb-source-excerpt kb-source-more">原文位置：第 1 段 · 更新于 12 月 2 日。该段落支持通过调整环境来降低启动阻力。</p><button type="button" class="kb-source-open" data-action="toggle-source">展开原文 <span aria-hidden="true">⌄</span></button></article>
+                <div class="kb-history-row"><span>来源访问权限</span><strong>仅限本人</strong></div>
+              </aside>
+            </div>
+          </div>
+        </main>
+        <div class="kb-modal-backdrop" data-modal aria-hidden="true"><form class="kb-modal" data-action="create"><h2>新建知识</h2><p>先把想法保存下来，分类和整理可以稍后完成。</p><div class="kb-field"><label for="kb-title-ai">标题</label><input id="kb-title-ai" name="title" required></div><div class="kb-field"><label for="kb-body-ai">内容</label><textarea id="kb-body-ai" name="body" required></textarea></div><div class="kb-modal-actions"><button class="kb-cancel" type="button" data-action="close-modal">取消</button><button class="kb-ask" type="submit">保存到知识库</button></div></form></div><div class="kb-toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section data-variant="资料库首页" aria-label="资料库首页设计" hidden>
+      <div class="kb-window">
+        <aside class="kb-rail" aria-label="主导航">
+          <div class="kb-brand"><span class="kb-mark" aria-hidden="true">知</span><span>知序<small>Personal knowledge</small></span></div>
+          <button class="kb-new" type="button" data-action="open-create"><span aria-hidden="true">＋</span><span>新建知识</span></button>
+          <nav class="kb-nav">
+            <div class="kb-nav-title">工作区</div>
+            <button type="button" aria-current="page"><i data-lucide="library" aria-hidden="true"></i><span>全部知识</span><span class="kb-count">24</span></button>
+            <button type="button" data-toast="收藏视图正在设计中"><i data-lucide="bookmark" aria-hidden="true"></i><span>我的收藏</span></button>
+            <button type="button" data-toast="最近查看视图正在设计中"><i data-lucide="clock-3" aria-hidden="true"></i><span>最近查看</span></button>
+          </nav>
+          <nav class="kb-nav">
+            <div class="kb-nav-title">个人空间</div>
+            <button type="button" data-toast="标签管理正在设计中"><i data-lucide="tags" aria-hidden="true"></i><span>标签</span><span class="kb-count">8</span></button>
+            <button type="button" data-toast="设置正在设计中"><i data-lucide="settings-2" aria-hidden="true"></i><span>设置</span></button>
+          </nav>
+          <div class="kb-side-bottom"><div class="kb-user"><div class="kb-avatar">林</div><div><div class="kb-user-name">林同学</div><div class="kb-user-plan">个人空间</div></div><button class="kb-icon-btn" type="button" aria-label="账户菜单" data-toast="账户菜单"><i data-lucide="chevron-down" aria-hidden="true"></i></button></div></div>
+        </aside>
+        <main class="kb-main">
+          <header class="kb-topbar"><div class="kb-crumb"><span>工作区</span><span aria-hidden="true">/</span><strong>全部知识</strong></div><div class="kb-top-actions"><button class="kb-icon-btn" type="button" aria-label="帮助" data-toast="帮助中心正在准备"><i data-lucide="circle-help" aria-hidden="true"></i></button><button class="kb-icon-btn" type="button" aria-label="更多选项" data-toast="更多选项"><i data-lucide="ellipsis" aria-hidden="true"></i></button></div></header>
+          <div class="kb-content">
+            <div class="kb-heading-row"><div><div class="kb-eyebrow">你的个人知识空间</div><h1>最近添加</h1><p class="kb-subtitle">不急着整理，先把觉得有用的内容放在这里。</p></div><div class="kb-view-switch" aria-label="视图切换"><button type="button" aria-pressed="true">卡片</button><button type="button" aria-pressed="false" data-toast="列表视图正在设计中">列表</button></div></div>
+            <section class="kb-assistant" aria-label="知识库 AI 助手"><div class="kb-assistant-head"><span class="kb-spark" aria-hidden="true">✳</span>在已保存的内容里找一找</div><form class="kb-prompt-row" data-action="ask"><input class="kb-prompt" name="question" placeholder="试试搜一个主题、问题或关键词" aria-label="搜索自己的资料"><button class="kb-ask" type="submit">搜一搜 <span aria-hidden="true">↗</span></button></form><div class="kb-assistant-foot"><span>只从你保存的资料中查找；每条结果都能回到原文</span><span>⌘ K</span></div><div class="kb-answer" aria-live="polite">我找到两条与你的问题相关的笔记：建立专注习惯的关键，是减少开始前的阻力，并为深度工作预留完整时段。<br><span class="kb-answer-source"><i data-lucide="file-text" aria-hidden="true"></i>深度工作笔记 · 第 2 段</span><span class="kb-answer-source"><i data-lucide="file-text" aria-hidden="true"></i>习惯与环境设计</span></div></section>
+            <div class="kb-toolbar"><div class="kb-tabs" role="group" aria-label="知识类型筛选"><button type="button" aria-pressed="true" data-filter="all">全部 <span data-count="all">24</span></button><button type="button" aria-pressed="false" data-filter="note">笔记</button><button type="button" aria-pressed="false" data-filter="web">网页剪藏</button><button type="button" aria-pressed="false" data-filter="file">文件</button></div><label class="kb-search"><i data-lucide="search" aria-hidden="true"></i><input type="search" placeholder="搜索标题、内容或标签" aria-label="搜索知识"></label></div>
+            <div class="kb-section-title"><h2>最近整理</h2><span>按最近更新排序</span></div>
+            <div class="kb-grid" aria-live="polite">
+              <article class="kb-note" data-kind="note" data-search="深度工作 专注力 时间管理 工作方法"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot"></span>笔记</span><button class="kb-more" type="button" aria-label="深度工作笔记更多操作" data-toast="笔记操作菜单">···</button></div><h3>深度工作：如何建立专注的节奏</h3><p>把注意力当作有限资源。与其追求更长时间，不如减少切换，为重要任务留出完整时段。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">工作方法</span><span class="kb-tag">专注力</span></div><span>今天 10:42</span></div></article>
+              <article class="kb-note" data-kind="web" data-search="设计系统 产品设计 组件 一致性 网页剪藏"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot amber"></span>网页剪藏</span><button class="kb-more" type="button" aria-label="设计系统文章更多操作" data-toast="笔记操作菜单">···</button></div><h3>好的设计系统，先解决一致性</h3><p>组件不只是视觉复用。清晰的约束能让团队更快做决定，也让产品更容易理解。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">产品设计</span><span class="kb-tag">设计系统</span></div><span>昨天 16:08</span></div></article>
+              <article class="kb-note" data-kind="file" data-search="RAG 检索增强生成 AI 工程 文档"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot blue"></span>文件</span><button class="kb-more" type="button" aria-label="RAG 工程实践更多操作" data-toast="笔记操作菜单">···</button></div><h3>RAG 工程实践：从检索开始</h3><p>回答质量往往先受召回质量限制。先准备可评测的问题集，再比较切分、检索和重排策略。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">AI 工程</span><span class="kb-tag">RAG</span></div><span>12 月 4 日</span></div></article>
+              <article class="kb-note" data-kind="note" data-search="习惯 环境设计 行为改变 笔记"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot"></span>笔记</span><button class="kb-more" type="button" aria-label="习惯与环境设计更多操作" data-toast="笔记操作菜单">···</button></div><h3>习惯与环境设计</h3><p>让想做的事更容易开始，让不想做的事多一步阻力。环境的默认选项会影响行为。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">个人成长</span></div><span>12 月 2 日</span></div></article>
+              <article class="kb-note" data-kind="web" data-search="技术写作 文档 表达 清晰 网页剪藏"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot amber"></span>网页剪藏</span><button class="kb-more" type="button" aria-label="技术写作更多操作" data-toast="笔记操作菜单">···</button></div><h3>技术写作的清晰原则</h3><p>先说读者需要做什么，再解释为什么。具体例子比抽象原则更容易被记住。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">写作</span><span class="kb-tag">沟通</span></div><span>11 月 29 日</span></div></article>
+              <article class="kb-note" data-kind="file" data-search="PostgreSQL 数据库 索引 性能 文件"><div class="kb-note-top"><span class="kb-type"><span class="kb-dot blue"></span>文件</span><button class="kb-more" type="button" aria-label="PostgreSQL 索引笔记更多操作" data-toast="笔记操作菜单">···</button></div><h3>PostgreSQL 索引备忘</h3><p>索引能加快读取，也会增加写入成本。先根据真实查询模式选择索引，再用执行计划验证。</p><div class="kb-note-foot"><div class="kb-tags"><span class="kb-tag">数据库</span><span class="kb-tag">后端</span></div><span>11 月 26 日</span></div></article>
+              <div class="kb-empty" role="status">没有找到匹配的知识条目。试试其他关键词或筛选条件。</div>
+            </div>
+          </div>
+        </main>
+        <div class="kb-modal-backdrop" data-modal aria-hidden="true"><form class="kb-modal" data-action="create"><h2>新建知识</h2><p>先把想法保存下来，分类和整理可以稍后完成。</p><div class="kb-field"><label for="kb-title">标题</label><input id="kb-title" name="title" placeholder="给这条知识起个标题" required></div><div class="kb-field"><label for="kb-body">内容</label><textarea id="kb-body" name="body" placeholder="写下你的想法、摘录或总结" required></textarea></div><div class="kb-modal-actions"><button class="kb-cancel" type="button" data-action="close-modal">取消</button><button class="kb-ask" type="submit">保存到知识库</button></div></form></div>
+        <div class="kb-toast" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (() => {
+      const root = document.getElementById("knowledge-library-mockup");
+      if (!root) return;
+      let toastTimer;
+      const showToast = (section, message) => {
+        const toast = section.querySelector(".kb-toast");
+        toast.textContent = message;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+      };
+      root.querySelectorAll("[data-variant]").forEach((section) => {
+        const search = section.querySelector(".kb-search input");
+        const notes = [...section.querySelectorAll(".kb-note[data-kind]")];
+        const tabs = [...section.querySelectorAll("[data-filter]")];
+        const empty = section.querySelector(".kb-empty");
+        let activeFilter = "all";
+        const filterNotes = () => {
+          if (!notes.length) return;
+          const query = (search?.value || "").trim().toLowerCase();
+          let visible = 0;
+          notes.forEach((note) => {
+            const matchesKind = activeFilter === "all" || note.dataset.kind === activeFilter;
+            const matchesText = !query || (note.dataset.search || "").toLowerCase().includes(query);
+            note.hidden = !(matchesKind && matchesText);
+            if (!note.hidden) visible += 1;
+          });
+          if (empty) empty.style.display = visible ? "none" : "block";
+        };
+        tabs.forEach((tab) => tab.addEventListener("click", () => {
+          activeFilter = tab.dataset.filter || "all";
+          tabs.forEach((item) => item.setAttribute("aria-pressed", String(item === tab)));
+          filterNotes();
+        }));
+        search?.addEventListener("input", filterNotes);
+        section.querySelectorAll("[data-action='open-create']").forEach((button) => button.addEventListener("click", () => {
+          const modal = section.querySelector("[data-modal]");
+          modal.classList.add("is-open"); modal.setAttribute("aria-hidden", "false");
+          modal.querySelector("input")?.focus();
+        }));
+        section.querySelectorAll("[data-action='close-modal']").forEach((button) => button.addEventListener("click", () => {
+          const modal = section.querySelector("[data-modal]"); modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
+        }));
+        section.querySelector("[data-action='create']")?.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const form = event.currentTarget;
+          const title = new FormData(form).get("title");
+          if (!title) return;
+          form.reset();
+          const modal = section.querySelector("[data-modal]"); modal.classList.remove("is-open"); modal.setAttribute("aria-hidden", "true");
+          showToast(section, "知识已加入设计稿示例");
+        });
+        section.querySelectorAll("[data-action='ask']").forEach((form) => form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const answer = section.querySelector(".kb-answer");
+          answer.classList.add("is-visible");
+          form.querySelector("input, textarea").value = "";
+        }));
+        section.querySelectorAll("[data-toast]").forEach((button) => button.addEventListener("click", () => showToast(section, button.dataset.toast || "")));
+        section.querySelectorAll("[data-action='toggle-source']").forEach((button) => button.addEventListener("click", () => {
+          const card = button.closest(".kb-source-card");
+          const expanded = card.classList.toggle("is-expanded");
+          button.innerHTML = expanded ? '收起原文 <span aria-hidden="true">⌃</span>' : '展开原文 <span aria-hidden="true">⌄</span>';
+        }));
+        section.querySelectorAll("[data-action='toggle-context']").forEach((button) => button.addEventListener("click", () => {
+          const menu = section.querySelector("[data-context-menu]");
+          const open = menu.hidden;
+          menu.hidden = !open;
+          button.setAttribute("aria-expanded", String(open));
+        }));
+        section.querySelectorAll("[data-context-menu] input").forEach((input) => input.addEventListener("change", () => {
+          const inputs = [...section.querySelectorAll("[data-context-menu] input")];
+          const selected = inputs.filter((item) => item.checked).length;
+          const count = inputs.filter((item) => item.checked).reduce((sum, item) => sum + Number(item.dataset.scopeCount), 0);
+          const label = section.querySelector("[data-action='toggle-context'] span");
+          label.textContent = `${selected === inputs.length ? "全部资料" : "已选资料"} · ${count}`;
+        }));
+        section.querySelectorAll(".kb-view-switch button").forEach((button) => button.addEventListener("click", () => {
+          section.querySelectorAll(".kb-view-switch button").forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+        }));
+      });
+    })();
+  </script>
+</div></section><section id="screen-2" class="screen-panel" role="tabpanel"><div class="page-caption">03 · 资料库首页</div><div class="handoff-note">从上方切换到「资料库首页」即可查看。</div></section>
+<section id="screen-3" class="screen-panel" role="tabpanel"><div class="page-caption">04 · 笔记详情与来源</div><div class="product-window"><aside class="product-side"><div class="mini-brand"><span>知</span>知序</div><button class="primary">＋ 新建知识</button><nav><a>⌂　首页</a><a class="selected">▤　全部笔记</a><a>☆　收藏</a><a>◷　最近查看</a></nav><div class="side-note">我的分类<br><br>阅读 · 工作 · 灵感</div></aside><main class="product-main"><header class="product-top">全部笔记　/　阅读 <span>林同学　⌄</span></header><div class="detail-layout"><article class="paper detail"><p class="eyebrow">阅读 · 收藏于 12 月 6 日</p><h1>慢一点，反而看得更清楚</h1><p class="muted">原文链接　·　约 4 分钟阅读</p><hr><h3>我留下的摘录</h3><blockquote>“真正理解一件事，往往需要给它一点时间。”</blockquote><h3>我的想法</h3><p>这段话让我想到最近做的项目：先把问题说清楚，比急着找工具更有帮助。</p><a class="source-jump" href="#source-card">查看原文位置 · 第 3 节</a><div class="actions"><button>编辑笔记</button><button>收藏</button></div></article><aside class="paper ai-panel"><h2>和这条笔记聊聊</h2><p class="muted">我会把相关内容和原文位置放在一起，方便你自己判断。</p><div class="answer-card"><small>你问</small><p>这条笔记最重要的意思是什么？</p><small>摘录与笔记</small><p>理解不必追求速度。给信息留出沉淀时间，更容易看见它与自身经验的联系。</p><hr><a href="#source-card">依据这条笔记 · 原文第 3 节</a></div><p class="muted">你还可以问</p><button class="suggestion">它和我的想法有什么联系？</button><button class="suggestion">帮我找出文中的关键概念</button><form class="ask-form"><input placeholder="问问这条笔记…"><button class="primary">↑</button></form></aside></div></main></div></section>
+<section id="screen-4" class="screen-panel" role="tabpanel"><div class="page-caption">05 · 收集与编辑</div><div class="product-window"><aside class="product-side"><div class="mini-brand"><span>知</span>知序</div><button class="primary">＋ 新建知识</button><nav><a>⌂　首页</a><a class="selected">▤　全部笔记</a><a>☆　收藏</a><a>◷　最近查看</a></nav></aside><main class="product-main"><header class="product-top">收集一条内容 <span>林同学　⌄</span></header><div class="capture-layout"><div><h1>先收下来，整理可以稍后。</h1><p class="muted">支持链接、摘录和自己的想法。</p><form class="paper capture-form"><label>来源链接<input placeholder="粘贴网页地址…"></label><label>标题<input placeholder="给它起个容易找到的名字"></label><label>想记住什么？<textarea placeholder="写下你的摘录、问题或当时的想法…"></textarea></label><section class="file-import" aria-labelledby="file-import-title"><div class="file-import-head"><div><strong id="file-import-title">添加文件</strong><p>把资料放进知识库，之后可以搜索和提问。</p></div><span aria-hidden="true">↥</span></div><input id="file-picker" class="file-picker" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.pdf,.md,.txt,image/png,image/jpeg,image/webp,application/pdf,text/markdown,text/plain"><div class="drop-zone" role="button" tabindex="0" aria-controls="file-picker"><span class="drop-icon" aria-hidden="true">＋</span><span><b>拖放文件到这里</b><small>或 <u>选择文件</u></small></span></div><p class="file-rules">支持图片 PNG / JPG / WebP、PDF、Markdown、TXT；每个文件最多 25 MB，每批最多 10 个。</p><ul class="file-list" aria-live="polite"></ul><p class="file-local-note">原型只在本机展示所选文件，不会上传或保存；真实存储与解析将在后续接入。</p></section><label>放进一个分类<div class="chips"><button type="button">阅读</button><button type="button">工作</button><button type="button">灵感</button></div></label><div class="form-end"><span class="muted">私人内容默认只对你可见</span><button class="primary" type="submit">保存到我的知识库</button></div></form></div><aside class="paper tip"><h2>不必一次整理完。</h2><p>先保存真正重要的内容。标签、摘要和分类随时都能修改。</p><ul><li>可以先只留一个链接</li><li>给未来的自己写一句提示</li><li>资料由你自己掌握</li></ul></aside></div></main></div></section>
+<section id="screen-5" class="screen-panel" role="tabpanel"><div class="page-caption">06 · 设置与隐私</div><div class="product-window"><aside class="product-side"><div class="mini-brand"><span>知</span>知序</div><button class="primary">＋ 新建知识</button><nav><a>⌂　首页</a><a>▤　全部笔记</a><a>☆　收藏</a><a class="selected">⚙　设置</a></nav></aside><main class="product-main"><header class="product-top">个人空间　/　设置 <span>林同学　⌄</span></header><div class="settings-content"><h1>设置</h1><p class="muted">让这个空间按你的习惯工作。</p><section class="paper setting-row"><small>个人资料</small><strong>显示名称</strong><span>小林</span><button>管理 →</button></section><section class="paper setting-row"><small>偏好设置</small><strong>界面语言</strong><span>简体中文</span><button>管理 →</button></section><section class="paper setting-row"><small>数据与隐私</small><strong>导出我的全部笔记</strong><span>下载一份可带走的数据副本</span><button>导出 →</button></section><section class="paper setting-row"><small>数据与隐私</small><strong>删除个人空间</strong><span>删除前会再次确认，操作后不可恢复。</span><button class="danger">删除空间 →</button></section></div></main></div></section><footer class="project-foot">交互稿中的 Google 登录、问答与保存仅用于展示流程，尚未连接真实服务。</footer>
+<script>
+(()=>{const tabs=[...document.querySelectorAll('[data-screen]')],panels=[...document.querySelectorAll('.screen-panel')];tabs.forEach((t)=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',String(x===t)));const panelId=t.dataset.screen==='screen-2'?'screen-1':t.dataset.screen;panels.forEach((p)=>p.classList.toggle('is-active',p.id===panelId));}));
+const library=document.querySelector('#knowledge-library-mockup');
+const setLibraryView=(index)=>{if(!library)return;const views=[...library.querySelectorAll('[data-variant]')];views.forEach((v,i)=>{v.hidden=i!==index;});};
+tabs.forEach((t)=>t.addEventListener('click',()=>{if(t.dataset.screen==='screen-1')setLibraryView(0);if(t.dataset.screen==='screen-2')setLibraryView(1);}));
+const capture=document.querySelector('#screen-4 .capture-form');capture?.addEventListener('submit',e=>{e.preventDefault();const toast=document.createElement('div');toast.className='local-toast';toast.textContent='已保存到演示知识库';e.currentTarget.append(toast);setTimeout(()=>toast.remove(),2200);e.currentTarget.reset();});
+const picker=document.querySelector('#file-picker'),drop=document.querySelector('.drop-zone'),fileList=document.querySelector('.file-list');
+const allowed=new Set(['png','jpg','jpeg','webp','pdf','md','txt']),maxBytes=25*1024*1024,maxBatch=10,previewUrls=new Set();
+const sizeLabel=n=>n<1024*1024?`${Math.max(1,Math.round(n/1024))} KB`:`${(n/1024/1024).toFixed(1)} MB`;
+function addFiles(input){const files=[...input];const current=fileList.querySelectorAll('li').length;for(const file of files){const ext=(file.name.split('.').pop()||'').toLowerCase();let reason='';if(!allowed.has(ext))reason='暂不支持这种格式';else if(file.size>maxBytes)reason='文件超过 25 MB';else if(fileList.querySelectorAll('li').length>=maxBatch)reason='单批最多添加 10 个文件';if(reason){const li=document.createElement('li');li.className='file-row is-error';li.innerHTML=`<span class="file-type">!</span><span class="file-detail"><b></b><small></small></span><span class="file-status"></span>`;li.querySelector('b').textContent=file.name;li.querySelector('small').textContent=sizeLabel(file.size);li.querySelector('.file-status').textContent=reason;fileList.append(li);continue;}const li=document.createElement('li');li.className='file-row';let thumb='';if(['png','jpg','jpeg','webp'].includes(ext)){const url=URL.createObjectURL(file);previewUrls.add(url);thumb=`<img class="file-thumb" alt="" src="${url}">`;}else thumb=`<span class="file-type">${ext==='pdf'?'PDF':ext.toUpperCase()}</span>`;li.innerHTML=`${thumb}<span class="file-detail"><b></b><small></small><span class="file-progress"><i></i></span></span><span class="file-status">待上传</span><button type="button" class="file-remove" aria-label="移除文件">×</button>`;li.querySelector('.file-detail b').textContent=file.name;li.querySelector('.file-detail small').textContent=`${ext.toUpperCase()} · ${sizeLabel(file.size)}`;li.querySelector('.file-remove').addEventListener('click',()=>{const image=li.querySelector('img');if(image){URL.revokeObjectURL(image.src);previewUrls.delete(image.src)}li.remove()});fileList.append(li);requestAnimationFrame(()=>li.querySelector('.file-progress i').style.width='100%');setTimeout(()=>{const status=li.querySelector('.file-status');if(status)status.textContent='待接入存储'},420);}picker.value='';}
+picker?.addEventListener('change',()=>addFiles(picker.files));drop?.addEventListener('click',()=>picker.click());drop?.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();picker.click()}});['dragenter','dragover'].forEach(type=>drop?.addEventListener(type,e=>{e.preventDefault();drop.classList.add('is-dragging')}));['dragleave','drop'].forEach(type=>drop?.addEventListener(type,e=>{e.preventDefault();drop.classList.remove('is-dragging')}));drop?.addEventListener('drop',e=>addFiles(e.dataTransfer.files));window.addEventListener('beforeunload',()=>previewUrls.forEach(URL.revokeObjectURL));
+document.querySelectorAll('#screen-4 .chips button').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('chosen');b.setAttribute('aria-pressed',String(b.classList.contains('chosen')))}));
+document.querySelectorAll('#screen-5 .setting-row button').forEach(b=>b.addEventListener('click',()=>{const toast=document.createElement('div');toast.className='local-toast';toast.textContent=b.classList.contains('danger')?'演示：删除前会再次确认。':'演示：该设置项已打开。';b.closest('.setting-row').append(toast);setTimeout(()=>toast.remove(),2200)}));
+document.querySelector('.ask-form')?.addEventListener('submit',e=>{e.preventDefault();const input=e.currentTarget.querySelector('input');if(!input.value.trim())return;const card=document.querySelector('.answer-card');const response=document.createElement('p');response.innerHTML='<small>演示回答</small><br>我会结合这条笔记中的摘录和你的想法整理答案，并附上可核对的原文位置。';card.append(response);input.value=''});
+})();
+</script><style>.local-toast{margin-top:10px;padding:8px 10px;border-radius:8px;background:#edf1e9;color:#3d6849;font-size:12px}.chips button.chosen{border-color:#8ba38b;background:#edf1e9;color:#3d6849}.file-import{padding:15px;border:1px solid #e6e9e2;border-radius:12px;background:#fafbf8}.file-import-head{display:flex;justify-content:space-between;align-items:flex-start}.file-import-head strong{font-size:13px;font-weight:550}.file-import-head p{margin:4px 0 12px;color:#727a70;font-size:11px}.file-import-head>span{color:#6f8c71;font-size:19px}.file-picker{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.drop-zone{display:flex;justify-content:center;align-items:center;gap:10px;min-height:78px;border:1px dashed #b9c8b5;border-radius:10px;background:#fff;color:#586255;cursor:pointer}.drop-zone:focus-visible{outline:3px solid #a6bca1;outline-offset:2px}.drop-zone.is-dragging{background:#edf3e9;border-color:#3d6849}.drop-zone b{display:block;font-size:12px;font-weight:550}.drop-zone small{display:block;margin-top:3px;color:#727a70;font-size:10px}.drop-icon{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:#edf1e9;color:#3d6849;font-size:18px}.file-rules,.file-local-note{margin:8px 0 0;color:#727a70;font-size:10px;line-height:1.6}.file-local-note{color:#596e58}.file-list{display:grid;gap:7px;margin:10px 0 0;padding:0;list-style:none}.file-row{display:grid;grid-template-columns:34px minmax(0,1fr) auto 24px;gap:9px;align-items:center;padding:8px;border:1px solid #e6e9e2;border-radius:8px;background:#fff}.file-thumb,.file-type{display:grid;place-items:center;width:34px;height:34px;border-radius:6px;background:#f0f2ec;color:#627462;font-size:9px;object-fit:cover}.file-detail{min-width:0}.file-detail b{display:block;overflow:hidden;color:#303830;font-size:10px;font-weight:500;text-overflow:ellipsis;white-space:nowrap}.file-detail small{display:block;color:#879083;font-size:9px}.file-status{max-width:120px;color:#6c8169;font-size:9px;text-align:right}.file-row.is-error .file-status{color:#a3544a}.file-progress{display:block;height:3px;margin-top:5px;overflow:hidden;border-radius:3px;background:#edf1e9}.file-progress i{display:block;width:0;height:100%;background:#7d9c79;transition:width .35s}.file-remove{border:0;background:transparent;color:#899187;font-size:16px;cursor:pointer}.local-toast{margin-top:10px;padding:8px 10px;border-radius:8px;background:#edf1e9;color:#3d6849;font-size:12px}.chips button.chosen{border-color:#8ba38b;background:#edf1e9;color:#3d6849}</style></body></html>
