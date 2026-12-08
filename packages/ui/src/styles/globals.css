@@ -1,6 +1,6 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
 
 @source "../../../../apps/web/src/**/*.{ts,tsx,mdx}";
 @source "../components/**/*.{ts,tsx,mdx}";
