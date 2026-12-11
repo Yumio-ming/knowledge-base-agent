@@ -12,6 +12,7 @@ allowBuilds:
   msgpackr-extract: true
   workerd: true
   protobufjs: true
+  '@bufbuild/buf': true
 catalog:
   react: ^19.3.0
   react-dom: ^19.3.0
