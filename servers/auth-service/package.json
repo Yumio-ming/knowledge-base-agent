@@ -13,6 +13,7 @@
     "proto:gen": "buf generate"
   },
   "dependencies": {
+    "@connectrpc/connect-express": "^2.4.1",
     "express": "^5.3.0",
     "typescript": "^7.0.2"
   },

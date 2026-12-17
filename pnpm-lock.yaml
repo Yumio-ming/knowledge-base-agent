@@ -504,6 +504,9 @@ importers:
 
   servers/auth-service:
     dependencies:
+      '@connectrpc/connect-express':
+        specifier: ^2.4.1
+        version: 2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect-node@2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0)))(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0))(express@5.3.0(supports-color@7.2.0))
       express:
         specifier: ^5.3.0
         version: 5.3.0(supports-color@7.2.0)
@@ -1013,6 +1016,22 @@ packages:
   '@colors/colors@1.5.0':
     resolution: {integrity: sha512-ooWCrlZP11i8GImSjTHYHLkvFDP48nS4+204nGb1RiX/WXYHmJA2III9/e2DWVabCESdW7hBAEzHRqUn9OUVvQ==}
     engines: {node: '>=0.1.90'}
+
+  '@connectrpc/connect-express@2.4.1':
+    resolution: {integrity: sha512-BbJFsfH1JbgysT8F0Puhi7rRKbwBkFqphRVDsZET8S4erUTRlvQAr8Q+YKA8dEoJ5knPoaibIsXH5NkRAI5V2w==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@bufbuild/protobuf': ^2.7.0
+      '@connectrpc/connect': 2.4.1
+      '@connectrpc/connect-node': 2.4.1
+      express: ^4.18.2 || ^5.0.1
+
+  '@connectrpc/connect-node@2.4.1':
+    resolution: {integrity: sha512-5fq5fnDwO/MK5geNMqPm3pGw3Ayumz6mBqkucqAhSV9rxC2ZMvQOXLLl3jRAikGW3juZl3HV2ll1UXCaTRklWA==}
+    engines: {node: '>=22'}
+    peerDependencies:
+      '@bufbuild/protobuf': ^2.7.0
+      '@connectrpc/connect': 2.4.1
 
   '@connectrpc/connect@2.3.2':
     resolution: {integrity: sha512-xW3AvCokl4BSnf8V5aiucC+W7Z/c1rtc3vIw5kZNVEWt74kt0yRFUtQOHOXvbBH/J7X99jZMyZxYOOvKzOFrHQ==}
@@ -7669,6 +7688,18 @@ snapshots:
 
   '@colors/colors@1.5.0':
     optional: true
+
+  '@connectrpc/connect-express@2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect-node@2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0)))(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0))(express@5.3.0(supports-color@7.2.0))':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
+      '@connectrpc/connect': 2.3.2(@bufbuild/protobuf@2.17.0)
+      '@connectrpc/connect-node': 2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0))
+      express: 5.3.0(supports-color@7.2.0)
+
+  '@connectrpc/connect-node@2.4.1(@bufbuild/protobuf@2.17.0)(@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0))':
+    dependencies:
+      '@bufbuild/protobuf': 2.17.0
+      '@connectrpc/connect': 2.3.2(@bufbuild/protobuf@2.17.0)
 
   '@connectrpc/connect@2.3.2(@bufbuild/protobuf@2.17.0)':
     dependencies:
