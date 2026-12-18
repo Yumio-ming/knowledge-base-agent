@@ -1,19 +1,17 @@
-import type { ClientGrpc } from '@nestjs/microservices';
+import { createClient } from '@connectrpc/connect';
+import { Inject, Injectable } from '@nestjs/common';
+import { type AuthService as GrpcAuthService } from '@yumio/grpc-gen/auth/v1/auth_pb';
 
-import { Inject, Injectable, OnModuleInit } from '@nestjs/common';
-
-import AuthController from './auth.controller.js';
+import { AUTH_CLIENT } from './auth.client.js';
 
 @Injectable()
-export default class AuthService implements OnModuleInit {
-  private authController: AuthController;
-  constructor(@Inject('AUTH_PACKAGE') private readonly client: ClientGrpc) {}
-
-  onModuleInit() {
-    this.authController = this.client.getService<AuthController>('AuthService');
-  }
+export default class AuthService {
+  constructor(
+    @Inject(AUTH_CLIENT)
+    private readonly authClient: ReturnType<typeof createClient<typeof GrpcAuthService>>,
+  ) {}
 
   login() {
-    return this.authController.login();
+    return this.authClient.login({});
   }
 }
