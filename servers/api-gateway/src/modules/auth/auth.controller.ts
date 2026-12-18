@@ -1,8 +1,9 @@
-import { Controller } from '@nestjs/common';
-import { GrpcMethod } from '@nestjs/microservices';
+import { Controller, Get, Post } from '@nestjs/common';
 
-@Controller()
+@Controller('/auth')
 export default class AuthController {
-  @GrpcMethod('AUTH', 'Login')
-  login() {}
+  @Get('/login')
+  login() {
+    console.log(111);
+  }
 }
