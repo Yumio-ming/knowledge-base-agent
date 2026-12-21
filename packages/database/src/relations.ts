@@ -1,6 +1,6 @@
-import { defineRelations } from "drizzle-orm";
+import { defineRelations } from 'drizzle-orm';
 
-import * as schemas from "./schema";
+import * as schemas from './schema';
 
 export const relations = defineRelations(schemas, (r) => ({
   // auth
@@ -26,23 +26,10 @@ export const relations = defineRelations(schemas, (r) => ({
       to: r.user.id,
     }),
   },
+  twoFactor: {
+    user: r.one.user({
+      from: r.twoFactor.userId,
+      to: r.user.id,
+    }),
+  },
 }));
-
-// export const userRelations = defineRelations(user, ({ many }) => ({
-//   sessions: many(session),
-//   accounts: many(account),
-// }));
-
-// export const sessionRelations = defineRelations(session, ({ one }) => ({
-//   user: one(user, {
-//     fields: [session.userId],
-//     references: [user.id],
-//   }),
-// }));
-
-// export const accountRelations = defineRelations(account, ({ one }) => ({
-//   user: one(user, {
-//     fields: [account.userId],
-//     references: [user.id],
-//   }),
-// }));

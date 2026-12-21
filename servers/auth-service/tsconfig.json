@@ -2,7 +2,11 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ESNext", "DOM"],
-    "types": []
+    "types": [],
+    // 如果有复合项目
+    "composite": true,
+    // 有时加这个能缓解
+    "skipLibCheck": true
   },
   "include": ["src", "gen"]
 }
