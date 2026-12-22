@@ -9,6 +9,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "tsx --watch ./src/index.ts",
+    "server:mcp": "pnpm dlx @modelcontextprotocol/inspector --web pnpm dev protocol-era modern --method tools/list",
     "build": "tsc",
     "start": "node ./dist/index.js"
   },

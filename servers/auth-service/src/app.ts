@@ -8,9 +8,10 @@ import { auth } from './utils/auth';
 
 export const createServer = () => {
   const app: Express = express();
-  app.use('/api/auth', toNodeHandler(auth) as any);
-  app.use(express.json());
+  app.all('/api/auth/*splat', toNodeHandler(auth) as any);
+
   app.use(
+    express.json(),
     expressConnectMiddleware({
       interceptors: [createValidateInterceptor()],
       routes: routes,

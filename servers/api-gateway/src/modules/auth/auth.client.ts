@@ -9,7 +9,7 @@ export const AuthClientProvider: Provider = {
   provide: AUTH_CLIENT,
   useFactory: () => {
     const transport = createConnectTransport({
-      baseUrl: process.env.AUTH_SERVICE_URL || 'http://localhost:3001',
+      baseUrl: process.env.AUTH_SERVICE_URL || 'http://localhost:10001',
       httpVersion: '1.1',
     });
 

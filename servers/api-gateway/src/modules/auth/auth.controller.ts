@@ -1,9 +1,13 @@
-import { Controller, Get, Post } from '@nestjs/common';
+import { Controller, Post } from '@nestjs/common';
+
+import AuthService from './auth.service.js';
 
 @Controller('/auth')
 export default class AuthController {
-  @Get('/login')
+  constructor(private readonly authService: AuthService) {}
+  @Post('/login')
   login() {
     console.log(111);
+    return this.authService.login();
   }
 }
