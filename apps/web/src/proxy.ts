@@ -12,9 +12,14 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(new URL('/sign-in', request.url));
   }
 
+  if (request.nextUrl.pathname === '/') {
+    return NextResponse.redirect(new URL('/dashboard', request.url));
+  }
+
   return NextResponse.next();
 }
 
 export const config: MiddlewareConfig = {
-  matcher: ['/dashboard'], // Specify the routes the middleware applies to
+  // '/dashboard/:path*' 同时匹配 /dashboard 和它的所有子路由
+  matcher: ['/', '/dashboard/:path*'],
 };

@@ -1,18 +1,15 @@
-import { SidebarProvider, SidebarTrigger } from '@yumio/ui/shadcn/sidebar';
 import { PropsWithChildren } from 'react';
 
-import { AppSidebar } from './_components/app-sidebar';
+import { AppShell } from './_components/app-shell';
+import { LibraryProvider } from './_components/library-provider';
+import { loadDocuments } from './_data/load-documents';
 
-export default function Layout({ children }: PropsWithChildren) {
+export default async function Layout({ children }: PropsWithChildren) {
+  const { documents, isSample } = await loadDocuments();
+
   return (
-    <div>
-      <SidebarProvider>
-        <AppSidebar />
-        <main>
-          <SidebarTrigger />
-          {children}
-        </main>
-      </SidebarProvider>
-    </div>
+    <LibraryProvider documents={documents} isSample={isSample}>
+      <AppShell>{children}</AppShell>
+    </LibraryProvider>
   );
 }
