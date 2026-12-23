@@ -10,6 +10,7 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "concurrently \"pnpm --filter web dev\" \"pnpm --filter apis start:dev \"",
+    "preview:web": "node scripts/preview-web.mjs",
     "services": "concurrently \" pnpm --filter auth-service dev \""
   },
   "devDependencies": {

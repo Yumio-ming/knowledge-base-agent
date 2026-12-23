@@ -60,7 +60,16 @@ pnpm install
 pnpm --filter web dev
 ```
 
-Web 默认在 `http://localhost:3000`。API 可单独启动：
+Web 默认在 `http://localhost:3000`。登录需要数据库；只想在本机看效果时，启动 Docker 后用一条命令准备好临时数据库、建表并启动页面：
+
+```bash
+pnpm preview:web            # 真实用户看到的空资料库
+pnpm preview:web --sample   # 用虚构的示例资料填充
+```
+
+打开 `http://localhost:3000`，在页面上创建账户即可进入。数据库是名为 `zhixu-preview` 的独立容器，只监听 127.0.0.1，密码和密钥每次随机生成；按 Ctrl+C 退出后容器和其中的账户一起删除。端口被占用时可指定其他端口：`pnpm preview:web --port 3200`。如果终端被直接关掉，用 `docker stop zhixu-preview` 清理。
+
+API 可单独启动：
 
 ```bash
 pnpm --filter api-gateway start:dev
