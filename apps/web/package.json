@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@iconify/react": "^6.0.4",
+    "@phosphor-icons/react": "^2.1.10",
     "@yumio/database": "workspace:*",
     "@yumio/ui": "workspace:*",
     "better-auth": "^1.7.27",
