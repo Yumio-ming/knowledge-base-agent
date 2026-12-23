@@ -51,7 +51,10 @@ export function AppNav() {
   const inLibrary = pathname === '/dashboard';
 
   return (
-    <nav aria-label="主导航" className="flex min-h-0 flex-1 gap-0.5 overflow-auto p-2 lg:flex-col lg:px-2.5 lg:py-4">
+    <nav
+      aria-label="主导航"
+      className="flex min-h-0 min-w-0 flex-1 gap-0.5 overflow-auto p-2 lg:flex-col lg:px-2.5 lg:py-4"
+    >
       <div className="hidden items-baseline justify-between px-2.5 pb-3.5 lg:flex">
         <strong className="text-[17px] leading-[1.6] font-bold">知序</strong>
         {isSample && <span className="text-xs text-muted-foreground">示例数据</span>}
